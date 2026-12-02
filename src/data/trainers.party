@@ -11530,6 +11530,7 @@ Class: Rival
 Pic: Natsuki
 Gender: Male
 Music: Male
+Items: Supergiri / Supergiri
 Battle Type: Singles
 AI: Smartish Trainer
 
@@ -11548,10 +11549,10 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Fury Cutter
 
 Snivy
-Level: 11
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Absorb
-- Wrap
+- Twister
 - Growth
 - Vine Whip
 
@@ -14662,6 +14663,7 @@ Class: Rival
 Pic: Natsuki
 Gender: Male
 Music: Male
+Items: Supergiri / Supergiri
 Battle Type: Singles
 AI: Smartish Trainer
 
@@ -14681,11 +14683,12 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Fury Cutter
 
 Cyndaquil
-Level: 11
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Fire Spin
 - Defense Curl
 - Swift
+- Quick Attack
 
 === TRAINER_RIVAL_SAKU_CYNDAQUIL ===
 Name: Natsuki
@@ -14693,6 +14696,7 @@ Class: Rival
 Pic: Natsuki
 Gender: Male
 Music: Male
+Items: Supergiri / Supergiri
 Battle Type: Singles
 AI: Smartish Trainer
 
@@ -14712,7 +14716,7 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - Fury Cutter
 
 Squirtle
-Level: 12
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Bubble
 - Quick Attack
