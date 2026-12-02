@@ -12,7 +12,7 @@ script StorySkip_Main {
 		DYN_MULTICHOICE_CB_NONE,
 		"Got starter (Sunrise)",
 		"Before Natsuki 1 (Saku)",
-		"Beat Natsuki 1 (Saku)",
+		"Beat Natsuki 1 (Kura)",
 		"Before badge 1 (Maguro)",
 		"Got badge 1 (Maguro)",
 		"Before delivering (Silveridge)",
@@ -61,7 +61,7 @@ script StorySkip_GiveTeamAndWarp {
 		// Before Natsuki 1 (Saku)
 		case 1:
 			warpteleport(MAP_SAKU_TOWN, 17, 7)
-		// Beat Natsuki 1 (Saku)
+		// Beat Natsuki 1 (Kura)
 		case 2:
 			warpteleport(MAP_KURA_TOWN, 18, 26)
 		// Before badge 1 (Maguro)
@@ -120,7 +120,7 @@ script StorySkip_FlagsAndItems {
 		// Before Natsuki 1 (Saku)
 		case 1:
 			call(StorySkip_FlagsAndItems_GotStarter_To_BeforeNatsuki1)
-		// Beat Natsuki 1 (Saku)
+		// Beat Natsuki 1 (Kura)
 		case 2:
 			call(StorySkip_FlagsAndItems_BeforeNatsuki1_To_BeatNatsuki1)
 		// Before badge 1 (Maguro)
