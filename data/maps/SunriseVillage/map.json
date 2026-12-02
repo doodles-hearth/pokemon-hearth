@@ -409,6 +409,13 @@
       "elevation": 0,
       "dest_map": "MAP_SUNRISE_VILLAGE_HOUSE1",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_SUNRISE_VILLAGE_ELDERS_HOUSE",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [
