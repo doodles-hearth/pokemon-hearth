@@ -1769,6 +1769,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/shamisen_players_shy.scr"
 	.include "data/scripts/shamisen_players_loud.scr"
 	.include "data/scripts/shamisen_players_regal.scr"
+	.include "data/scripts/story_skip.scr"
 
 	.include "data/text/pokedex_rating.scr"
 

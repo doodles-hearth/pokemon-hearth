@@ -292,3 +292,75 @@ static void ResetLimitedShops(void)
 {
     memset(gSaveBlock2Ptr->limitedShopVars, 0, sizeof(gSaveBlock2Ptr->limitedShopVars));
 }
+
+void ResetData_Debug_StorySkip(void)
+{
+    ZeroPlayerPartyMons();
+    ZeroEnemyPartyMons();
+    ResetPokedex();
+    ClearFrontierRecord();
+    ClearSav1();
+    ClearSav3();
+    ClearAllMail();
+    gSaveBlock2Ptr->specialSaveWarpFlags = 0;
+    gSaveBlock2Ptr->gcnLinkFlags = 0;
+    PlayTimeCounter_Reset();
+    ClearPokedexFlags();
+    InitEventData();
+    ResetChatotPost();
+    ClearTVShowData();
+    ResetGabbyAndTy();
+    ClearSecretBases();
+    ClearBerryTrees();
+    SetMoney(&gSaveBlock1Ptr->money, 3000);
+    SetCoins(0);
+    ResetLinkContestBoolean();
+    ResetGameStats();
+    ClearAllContestWinnerPics();
+    ClearPlayerLinkBattleRecords();
+    InitSeedotSizeRecord();
+    InitLotadSizeRecord();
+    gPartiesCount[B_TRAINER_PLAYER] = 0;
+    ZeroPlayerPartyMons();
+    ResetPokemonStorageSystem();
+    DeactivateAllRoamers();
+    ClearBag();
+    NewGameInitPCItems();
+    ClearPokeblocks();
+    ClearDecorationInventories();
+    InitEasyChatPhrases();
+    SetMauvilleOldMan();
+    InitDewfordTrend();
+    ResetFanClub();
+    ResetLotteryCorner();
+    UpdateDailySeed();
+    RunScriptImmediately(EventScript_ResetAllMapFlags);
+    ResetMiniGamesRecords();
+    InitUnionRoomChatRegisteredTexts();
+    InitLilycoveLady();
+    ResetAllApprenticeData();
+    ClearRankingHallRecords();
+    InitMatchCallCounters();
+    ClearMysteryGift();
+    WipeTrainerNameRecords();
+    ResetTrainerHillResults();
+    ResetTrainerTowerResults();
+    ResetContestLinkResults();
+    SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+    ResetItemFlags();
+    ResetDexNav();
+    ClearFollowerNPCData();
+
+    // Custom
+    FakeRtc_ForwardTimeTo(12, 0, 0);
+    FakeRtc_SetNewGameDay();
+    InitTimeBasedEvents();
+    QuestMenu_ResetMenuSaveData();
+    QuestMenu_GetSetQuestState(QUEST_HEARTH_MAIN_CAMPAIGN, FLAG_SET_UNLOCKED);
+    QuestMenu_GetSetQuestState(QUEST_HEARTH_MAIN_CAMPAIGN, FLAG_SET_ACTIVE);
+    ResetLimitedShops();
+    DecorationAdd(DECOR_MAREEP_DOLL);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_JOLTIK), FLAG_SET_SEEN);
+    ResetShamisenPlayersNewGame();
+    ReSetTravellingMerchantNewGame();
+}

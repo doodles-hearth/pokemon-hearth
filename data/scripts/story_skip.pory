@@ -1,0 +1,323 @@
+const VAR_STORY_POINT = VAR_0x8004
+
+script StorySkip_Main {
+	message("WARNING: This will delete your save\ndata!")
+	waitmessage
+	dynmultichoice(
+		0,
+		0,
+		FALSE,
+		6,
+		0,
+		DYN_MULTICHOICE_CB_NONE,
+		"Got starter (Sunrise)",
+		"Before Natsuki 1 (Saku)",
+		"Beat Natsuki 1 (Saku)",
+		"Before badge 1 (Maguro)",
+		"Got badge 1 (Maguro)",
+		"Before delivering (Silveridge)",
+		"Delivered letter (Silveridge)",
+		"Before badge 2 (Kura)",
+		"Got badge 2 (Kura)",
+		"Before entering hideout (Yifu)",
+		"Before hideout boss (Yifu)",
+		"Cleared hideout (Yifu)",
+		"Before badge 3 (Yifu)",
+		"Got badge 3 (Yifu)",
+		"Before badge 4 (Hanabi)",
+		"Got badge 4 (Hanabi)",
+		"Before entering Wailord (Seaturf)",
+		"Escaped Wailord (Seaturf)",
+	)
+	closemessage
+
+	copyvar(VAR_STORY_POINT, VAR_RESULT)
+
+	setvar(VAR_TEMP_0, 0)
+
+	// RESETTING SAVE DATA
+	callnative(ResetData_Debug_StorySkip)
+
+	// while {
+	while(var(VAR_TEMP_0) <= VAR_STORY_POINT) {
+		// buffernumberstring(STR_VAR_1, VAR_TEMP_0)
+		// buffernumberstring(STR_VAR_2, VAR_STORY_POINT)
+		// msgbox("Setting flags\n{STR_VAR_1} / {STR_VAR_2}")
+		// closemessage
+
+		call(StorySkip_FlagsAndItems)
+		addvar(VAR_TEMP_0, 1)
+	}
+
+	call(StorySkip_GiveTeamAndWarp)
+}
+
+script StorySkip_GiveTeamAndWarp {
+	switch (var(VAR_STORY_POINT)) {
+		// Got starter (Sunrise)
+		case 0:
+			givemon(SPECIES_SQUIRTLE, 5, ITEM_ORAN_BERRY, move1=MOVE_POUND, move2=MOVE_GROWL, move3=MOVE_NONE, move4=MOVE_NONE)
+			warpteleport(MAP_SUNRISE_VILLAGE, 18, 7)
+		// Before Natsuki 1 (Saku)
+		case 1:
+			warpteleport(MAP_SAKU_TOWN, 17, 7)
+		// Beat Natsuki 1 (Saku)
+		case 2:
+			warpteleport(MAP_KURA_TOWN, 18, 26)
+		// Before badge 1 (Maguro)
+		case 3:
+			warpteleport(MAP_MAGURO_HARBOR_DOJO, 5, 3)
+		// Got badge 1 (Maguro)
+		case 4:
+			warpteleport(MAP_MAGURO_HARBOR, 9, 20)
+		// Before delivering (Silveridge)
+		case 5:
+			warpteleport(MAP_SILVERIDGE, 24, 7)
+		// Delivered letter (Silveridge)
+		case 6:
+			warpteleport(MAP_KURA_TOWN, 33, 19)
+		// Before badge 2 (Kura)
+		case 7:
+			warpteleport(MAP_KURA_TOWN_DOJO, 5, 4)
+		// Got badge 2 (Kura)
+		case 8:
+			warpteleport(MAP_KURA_TOWN, 40, 17)
+		// Before entering hideout (Yifu)
+		case 9:
+			warpteleport(MAP_YIFU_CITY, 7, 39)
+		// Before hideout boss (Yifu)
+		case 10:
+			warpteleport(MAP_CROBAT_HIDEOUT_1F, 31, 45)
+		// Cleared hideout (Yifu)
+		case 11:
+			warpteleport(MAP_YIFU_CITY, 33, 13)
+		// Before badge 3 (Yifu)
+		case 12:
+			warpteleport(MAP_YIFU_CITY_DOJO, 24, 4)
+		// Got badge 3 (Yifu)
+		case 13:
+			warpteleport(MAP_YIFU_CITY, 3)
+		// Before badge 4 (Hanabi)
+		case 14:
+			warpteleport(MAP_HANABI_CITY_DOJO, 5, 3)
+		// Got badge 4 (Hanabi)
+		case 15:
+			warpteleport(MAP_HANABI_CITY_DOJO, 5, 7)
+		// Before entering Wailord (Seaturf)
+		case 16:
+			warpteleport(MAP_SEA_TURF_ROUTE, 49, 26)
+		// Escaped Wailord (Seaturf)
+		case 17:
+			warpteleport(MAP_SEA_TURF_ROUTE, 49, 26)
+	}
+}
+
+script StorySkip_FlagsAndItems {
+	switch (var(VAR_TEMP_0)) {
+		// Got starter (Sunrise)
+		case 0:
+			call(StorySkip_FlagsAndItems_NewGame_To_GotStarter)
+		// Before Natsuki 1 (Saku)
+		case 1:
+			call(StorySkip_FlagsAndItems_GotStarter_To_BeforeNatsuki1)
+		// Beat Natsuki 1 (Saku)
+		case 2:
+			call(StorySkip_FlagsAndItems_BeforeNatsuki1_To_BeatNatsuki1)
+		// Before badge 1 (Maguro)
+		case 3:
+			call(StorySkip_FlagsAndItems_BeatNatsuki1_To_BeforeBadge1)
+		// Got badge 1 (Maguro)
+		case 4:
+			call(StorySkip_FlagsAndItems_BeforeBadge1_To_GotBadge1)
+		// Before delivering (Silveridge)
+		case 5:
+			call(StorySkip_FlagsAndItems_GotBadge1_To_BeforeDelivery)
+		// Delivered letter (Silveridge)
+		case 6:
+			call(StorySkip_FlagsAndItems_BeforeDelivery_To_DeliveredLetter)
+		// Before badge 2 (Kura)
+		case 7:
+			call(StorySkip_FlagsAndItems_DeliveredLetter_To_BeforeBadge2)
+		// Got badge 2 (Kura)
+		case 8:
+			call(StorySkip_FlagsAndItems_BeforeBadge2_To_GotBadge2)
+		// Before entering hideout (Yifu)
+		case 9:
+			call(StorySkip_FlagsAndItems_GotBadge2_To_BeforeHideout)
+		// Before hideout boss (Yifu)
+		case 10:
+			call(StorySkip_FlagsAndItems_BeforeHideout_To_BeforeHideoutBoss)
+		// Cleared hideout (Yifu)
+		case 11:
+			call(StorySkip_FlagsAndItems_BeforeHideoutBoss_To_ClearedHideout)
+		// Before badge 3 (Yifu)
+		case 12:
+			call(StorySkip_FlagsAndItems_ClearedHideout_To_BeforeBadge3)
+		// Got badge 3 (Yifu)
+		case 13:
+			call(StorySkip_FlagsAndItems_BeforeBadge3_To_GotBadge3)
+		// Before badge 4 (Hanabi)
+		case 14:
+			call(StorySkip_FlagsAndItems_GotBadge3_To_BeforeBadge4)
+		// Got badge 4 (Hanabi)
+		case 15:
+			call(StorySkip_FlagsAndItems_BeforeBadge4_To_BeatGym4)
+		// Before entering Wailord (Seaturf)
+		case 16:
+			call(StorySkip_FlagsAndItems_BeatGym4_To_BeforeEnteringWailord)
+		// Escaped Wailord (Seaturf)
+		case 17:
+			call(StorySkip_FlagsAndItems_BeforeEnteringWailord_To_EscapedWailord)
+	}
+}
+
+script StorySkip_FlagsAndItems_NewGame_To_GotStarter {
+	setflag(FLAG_VISITED_SUNRISE_VILLAGE)
+	setflag(FLAG_SYS_QUEST_MENU_GET)
+	setflag(FLAG_PICKED_UP_BAG)
+	setflag(FLAG_HIDE_SUNRISE_BEACH_RIVAL)
+	setvar(VAR_STARTER_MON, SPECIES_SQUIRTLE)
+	setflag(FLAG_RECEIVED_STARTER)
+	setflag(FLAG_SYS_POKEMON_GET)
+	setflag(FLAG_SYS_POKEDEX_GET)
+	setflag(FLAG_RECEIVED_POKEDEX_FROM_BIRCH)
+	setflag(FLAG_HIDE_GUARD_SUNRISE_VILLAGE)
+	setvar(VAR_SUNRISE_VILLAGE_INTRO_STATE, 8)
+
+	additem(ITEM_OINTMENT, 20)
+	additem(ITEM_POKE_BALL, 20)
+	additem(ITEM_TOKU_MAP)
+	additem(ITEM_LETTER)
+}
+
+script StorySkip_FlagsAndItems_GotStarter_To_BeforeNatsuki1 {
+	setflag(FLAG_HIDE_BEAN_GINKO_WOODS)
+	setflag(FLAG_VISITED_CHII_TOWN)
+	setflag(FLAG_POKEMON_REFUGE_PRESENTATION)
+	setflag(FLAG_MET_TRAVELLING_MERCHANT)
+	setflag(FLAG_RECEIVED_WAILMER_PAIL)
+	setflag(FLAG_HIDE_CROBAT_SHADOWS_TRANQUIL_RT)
+	setvar(VAR_CROBAT_SHADOWS_FIRST_ENCOUNTERS_STATE, 4)
+	setflag(FLAG_VISITED_SAKU_TOWN)
+
+	additem(ITEM_SECRET_CUT)
+	additem(ITEM_WAILMER_PAIL)
+}
+
+script StorySkip_FlagsAndItems_BeforeNatsuki1_To_BeatNatsuki1 {
+	setvar(VAR_RIVAL_ENCOUNTER_STATE, 1)
+}
+
+script StorySkip_FlagsAndItems_BeatNatsuki1_To_BeforeBadge1 {
+	setflag(FLAG_VISITED_KURA_TOWN)
+	setflag(FLAG_RECEIVED_SILK_SCARF)
+	setflag(FLAG_VISITED_MAGURO_HARBOR)
+}
+
+script StorySkip_FlagsAndItems_BeforeBadge1_To_GotBadge1 {
+	setflag(FLAG_BADGE01_GET)
+	setvar(VAR_0x8008, 1)
+	call(Common_EventScript_SetGymTrainers)
+	setmemoryall(MEMORY_BEAT_DOJO)
+	setvar(VAR_DECAY_BEACHBOUND_ROUTE, 1)
+	setflag(FLAG_KURA_DOJO_CLOSED)
+	clearflag(FLAG_HIDE_BONSAI_SHOP_OWNER)
+	setflag(FLAG_HIDE_KOISHI)
+	setflag(FLAG_HIDE_NATSUKI_MAGURO)
+
+	additem(ITEM_TM_NATURE_POWER)
+}
+
+script StorySkip_FlagsAndItems_GotBadge1_To_BeforeDelivery {
+	setvar(VAR_DECAY_BEACHBOUND_ROUTE, 5)
+	setflag(FLAG_VISITED_SILVERIDGE)
+}
+
+script StorySkip_FlagsAndItems_BeforeDelivery_To_DeliveredLetter {
+	setflag(FLAG_GAVE_LETTER_ELDER_SILVERIDGE)
+	setvar(VAR_DECAY_BEACHBOUND_ROUTE, 6)
+	clearflag(FLAG_KURA_DOJO_CLOSED)
+	setflag(FLAG_HIDE_BONSAI_SHOP_OWNER)
+
+	additem(ITEM_EXP_SHARE)
+	removeitem(ITEM_LETTER)
+}
+
+script StorySkip_FlagsAndItems_DeliveredLetter_To_BeforeBadge2 {
+	setflag(FLAG_MET_HANA_GYM)
+}
+
+script StorySkip_FlagsAndItems_BeforeBadge2_To_GotBadge2 {
+	setflag(FLAG_BADGE02_GET)
+	setvar(VAR_0x8008, 2)
+	call(Common_EventScript_SetGymTrainers)
+	setmemoryall(MEMORY_BEAT_DOJO)
+
+	additem(ITEM_TM_WEATHER_BALL)
+}
+
+script StorySkip_FlagsAndItems_GotBadge2_To_BeforeHideout {
+	setflag(FLAG_VISITED_YIFU_CITY)
+	setflag(FLAG_TRIGGERED_LOCKDOWN)
+	setflag(FLAG_HIDE_HARIKO_YIFU_CITY)
+}
+
+script StorySkip_FlagsAndItems_BeforeHideout_To_BeforeHideoutBoss {
+	setflag(FLAG_GOT_CROBAT_PASSWORD_FIRST_HALF)
+	setflag(FLAG_GOT_CROBAT_PASSWORD_SECOND_HALF)
+	setflag(FLAG_CROBAT_PASSWORD_CORRECT)
+	setflag(FLAG_CROBAT_HIDEOUT_SEEN_BY_GRUNT)
+	setvar(VAR_CROBAT_HIDEOUT_STATE, 1)
+}
+
+script StorySkip_FlagsAndItems_BeforeHideoutBoss_To_ClearedHideout {
+	setflag(FLAG_CLEARED_CROBAT_HIDEOUT)
+	setflag(FLAG_BOUGHT_FAKE_SHINY)
+	setmemoryall(MEMORY_CLEARED_HIDEOUT)
+	setvar(VAR_CROBAT_HIDEOUT_STATE, 4)
+	setflag(FLAG_HIDE_LOCKDOWN_SAMURAI)
+}
+
+script StorySkip_FlagsAndItems_ClearedHideout_To_BeforeBadge3 {
+	setvar(VAR_YIFU_DOJO_STATE, 3)
+}
+
+script StorySkip_FlagsAndItems_BeforeBadge3_To_GotBadge3 {
+	setflag(FLAG_BADGE03_GET)
+	setmemoryall(MEMORY_BEAT_DOJO)
+	setvar(VAR_0x8008, 3)
+	call(Common_EventScript_SetGymTrainers)
+
+	additem(ITEM_TM_X_SCISSOR)
+}
+
+script StorySkip_FlagsAndItems_GotBadge3_To_BeforeBadge4 {
+	setflag(FLAG_VISITED_HANABI_CITY)
+
+	additem(ITEM_SECRET_SMASH)
+	additem(ITEM_TM_PEBBLE_CRUSH)
+}
+
+script StorySkip_FlagsAndItems_BeforeBadge4_To_BeatGym4 {
+	setflag(FLAG_HIDE_XIAO_HUO_DOJO)
+	setvar(VAR_WAILORD_QUEST_STATE, 1)
+	setmemoryall(MEMORY_BEAT_DOJO)
+	setvar(VAR_0x8008, 4)
+	call(Common_EventScript_SetGymTrainers)
+}
+
+script StorySkip_FlagsAndItems_BeatGym4_To_BeforeEnteringWailord {
+	setvar(VAR_WAILORD_QUEST_STATE, 4)
+}
+
+script StorySkip_FlagsAndItems_BeforeEnteringWailord_To_EscapedWailord {
+	setvar(VAR_WAILORD_QUEST_STATE, 8)
+	setmemoryall(MEMORY_INSIDE_WAILORD)
+	setflag(FLAG_BADGE04_GET)
+    setmemoryall(MEMORY_BEAT_DOJO)
+	setvar(VAR_0x8008, 4)
+	call(Common_EventScript_SetGymTrainers)
+
+	additem(ITEM_SECRET_SURF)
+	additem(ITEM_TM_SPLASH)
+}

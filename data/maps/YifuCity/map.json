@@ -1223,7 +1223,7 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 14,
+      "x": 13,
       "y": 32,
       "elevation": 0,
       "dest_map": "MAP_YIFU_CITY_ONSEN",
@@ -1237,7 +1237,7 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 33,
+      "x": 32,
       "y": 12,
       "elevation": 0,
       "dest_map": "MAP_YIFU_CITY_CROBAT_SHOP",
@@ -1255,13 +1255,6 @@
       "y": 13,
       "elevation": 0,
       "dest_map": "MAP_YIFU_CITY_HOUSE1_1F",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 45,
-      "y": 12,
-      "elevation": 0,
-      "dest_map": "MAP_YIFU_CITY_BIG_HOUSE_1F",
       "dest_warp_id": "0"
     },
     {
@@ -1640,8 +1633,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 33,
-      "y": 62,
+      "x": 28,
+      "y": 61,
       "elevation": 0,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_YIFU_CITY_RARE_CANDY"
