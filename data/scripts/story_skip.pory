@@ -56,19 +56,82 @@ script StorySkip_GiveTeamAndWarp {
 	switch (var(VAR_STORY_POINT)) {
 		// Got starter (Sunrise)
 		case 0:
-			givemon(SPECIES_SQUIRTLE, 5, ITEM_ORAN_BERRY, move1=MOVE_POUND, move2=MOVE_GROWL, move3=MOVE_NONE, move4=MOVE_NONE)
+			givemon(
+				SPECIES_SQUIRTLE, level=7, item=ITEM_ORAN_BERRY, move1=MOVE_POUND, move2=MOVE_GROWL, move3=MOVE_NONE, move4=MOVE_NONE,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
 			warpteleport(MAP_SUNRISE_VILLAGE, 18, 7)
 		// Before Natsuki 1 (Saku)
 		case 1:
+			givemon(
+				SPECIES_SQUIRTLE, level=11, move1=MOVE_POUND, move2=MOVE_GROWL, move3=MOVE_WATER_GUN, move4=MOVE_WITHDRAW,
+				hpEv=3, atkEv=1, defEv=4, speedEv=8, spAtkEv=0, spDefEv=3,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SEWADDLE_TOKUAN, level=10, move1=MOVE_TACKLE, move2=MOVE_STRING_SHOT, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=4, atkEv=1, defEv=3, speedEv=2, spAtkEv=0, spDefEv=0,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=9, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=3, atkEv=0, defEv=2, speedEv=3, spAtkEv=0, spDefEv=0,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
 			warpteleport(MAP_SAKU_TOWN, 17, 7)
 		// Beat Natsuki 1 (Kura)
 		case 2:
+			givemon(
+				SPECIES_SQUIRTLE, level=12, move1=MOVE_POUND, move2=MOVE_GROWL, move3=MOVE_WATER_GUN, move4=MOVE_WITHDRAW,
+				hpEv=3, atkEv=3, defEv=4, speedEv=8, spAtkEv=0, spDefEv=3,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SEWADDLE_TOKUAN, level=12, move1=MOVE_TACKLE, move2=MOVE_STRING_SHOT, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=4, atkEv=1, defEv=3, speedEv=3, spAtkEv=0, spDefEv=0,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=9, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=3, atkEv=0, defEv=2, speedEv=3, spAtkEv=0, spDefEv=0,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
 			warpteleport(MAP_KURA_TOWN, 18, 26)
 		// Before badge 1 (Maguro)
 		case 3:
+			givemon(
+				SPECIES_SQUIRTLE, level=14, move1=MOVE_POUND, move2=MOVE_GROWL, move3=MOVE_BUBBLE, move4=MOVE_WITHDRAW,
+				hpEv=3, atkEv=4, defEv=4, speedEv=11, spAtkEv=2, spDefEv=4,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SEWADDLE_TOKUAN, level=14, move1=MOVE_TACKLE, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=5, atkEv=3, defEv=3, speedEv=7, spAtkEv=1, spDefEv=0,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=12, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=3, atkEv=0, defEv=2, speedEv=5, spAtkEv=0, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
 			warpteleport(MAP_MAGURO_HARBOR_DOJO, 5, 3)
 		// Got badge 1 (Maguro)
 		case 4:
+			givemon(
+				SPECIES_SQUIRTLE, level=15, move1=MOVE_POUND, move2=MOVE_GROWL, move3=MOVE_BUBBLE, move4=MOVE_WITHDRAW,
+				hpEv=3, atkEv=4, defEv=4, speedEv=12, spAtkEv=2, spDefEv=4,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SEWADDLE_TOKUAN, level=16, move1=MOVE_TACKLE, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=6, atkEv=3, defEv=3, speedEv=7, spAtkEv=1, spDefEv=2,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=13, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=3, atkEv=0, defEv=2, speedEv=6, spAtkEv=0, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
 			warpteleport(MAP_MAGURO_HARBOR, 9, 20)
 		// Before delivering (Silveridge)
 		case 5:
@@ -197,11 +260,14 @@ script StorySkip_FlagsAndItems_GotStarter_To_BeforeNatsuki1 {
 	setflag(FLAG_MET_TRAVELLING_MERCHANT)
 	setflag(FLAG_RECEIVED_WAILMER_PAIL)
 	setflag(FLAG_HIDE_CROBAT_SHADOWS_TRANQUIL_RT)
-	setvar(VAR_CROBAT_SHADOWS_FIRST_ENCOUNTERS_STATE, 4)
+	setvar(VAR_CROBAT_SHADOWS_FIRST_ENCOUNTERS_STATE, 1)
 	setflag(FLAG_VISITED_SAKU_TOWN)
+	setflag(FLAG_HIDE_SAKU_REFUGE_FARMERS_1)
+	setflag(FLAG_HIDE_SAKU_REFUGE_FARMERS_2)
 
 	additem(ITEM_SECRET_CUT)
 	additem(ITEM_WAILMER_PAIL)
+	additem(ITEM_ENTEI_STATUETTE)
 }
 
 script StorySkip_FlagsAndItems_BeforeNatsuki1_To_BeatNatsuki1 {
@@ -211,6 +277,7 @@ script StorySkip_FlagsAndItems_BeforeNatsuki1_To_BeatNatsuki1 {
 script StorySkip_FlagsAndItems_BeatNatsuki1_To_BeforeBadge1 {
 	setflag(FLAG_VISITED_KURA_TOWN)
 	setflag(FLAG_RECEIVED_SILK_SCARF)
+	setvar(VAR_CROBAT_SHADOWS_FIRST_ENCOUNTERS_STATE, 4)
 	setflag(FLAG_VISITED_MAGURO_HARBOR)
 }
 

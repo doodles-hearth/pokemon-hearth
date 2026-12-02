@@ -1693,7 +1693,7 @@ void *malloc_and_decompress(const void *src, u32 *size)
 
     if (size != NULL)
         *size = localSize;
-
+    DebugPrintf("Trying to decompress %u", (u32)src);
     ptr = Alloc(localSize);
     if (ptr)
         DecompressDataWithHeaderWram(src, ptr);
