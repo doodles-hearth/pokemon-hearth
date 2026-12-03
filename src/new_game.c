@@ -350,6 +350,7 @@ void ResetData_Debug_StorySkip(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+    PlayTimeCounter_Start();
 
     // Custom
     FakeRtc_ForwardTimeTo(12, 0, 0);
