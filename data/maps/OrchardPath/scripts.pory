@@ -159,21 +159,21 @@ script OrchardPath_EventScript_RockSmash {
 	if (checkitem(ITEM_SECRET_SMASH)) {
 		if (flag(FLAG_BEAT_ROCK_SMASHER)) {
 			setspeaker(SP_NAME_ROCK_SMASHER)
-			msgbox(format(
-				"Hello, disciple! Or should I say… Master!"
+			msgbox((
+				"Hello, disciple!\nOr should I say… Master!"
 			))
 			closemessage
 		} elif(
 			!flag(FLAG_BEAT_ROCK_SMASHER)
-			&& !flag(FLAG_JUST_GOT_ROCK_SMASH)
-			&& (flag(FLAG_HIDE_ROCK_TOP) || flag(FLAG_HIDE_ROCK_LEFT) || flag(FLAG_HIDE_ROCK_RIGHT))
+			&& (flag(FLAG_JUST_GOT_ROCK_SMASH) && (flag(FLAG_HIDE_ROCK_TOP) || flag(FLAG_HIDE_ROCK_LEFT)))
+			&& (!flag(FLAG_JUST_GOT_ROCK_SMASH) && (flag(FLAG_HIDE_ROCK_TOP) || flag(FLAG_HIDE_ROCK_LEFT) || flag(FLAG_HIDE_ROCK_RIGHT)))
 		) {
 			call(OrchardPath_EventScript_RockSmashBrokeMyRocks)
 		} else {
 			setspeaker(SP_NAME_ROCK_SMASHER)
-			msgbox(format(
-				"Now you too can make a living smashing rocks impressively!\p"
-				"{FONT_SMALL}Just do it far from here, don't put me out of business!{FONT_NORMAL}"
+			msgbox((
+				"Now you too can make a living smashing\nrocks impressively!\p"
+				"{FONT_SMALL}Just do it far from here, don't put me out\nof business!{FONT_NORMAL}"
 			))
 			closemessage
 		}
@@ -185,8 +185,8 @@ script OrchardPath_EventScript_RockSmash {
 
 script OrchardPath_EventScript_RockSmashBrokeMyRocks {
 	setspeaker(SP_NAME_ROCK_SMASHER)
-	msgbox(format(
-		"If it isn't my disciple! Smash any good rocks lately?\p"
+	msgbox((
+		"If it isn't my disciple!\nSmash any good rocks lately?\p"
 		"… … …Wait a minute…"
 	))
 	closemessage
@@ -208,8 +208,8 @@ script OrchardPath_EventScript_RockSmashBrokeMyRocks {
 	waitse
 
 	setspeaker(SP_NAME_ROCK_SMASHER)
-	msgbox(format(
-		"Have you… Have you been breaking my rocks?!"
+	msgbox((
+		"Have you… Have you been smashing MY\nrocks?!"
 	))
 
 	dynmultichoice(
@@ -227,17 +227,17 @@ script OrchardPath_EventScript_RockSmashBrokeMyRocks {
 	switch(var(VAR_RESULT)) {
 		case 0:
 			setspeaker(SP_NAME_ROCK_SMASHER)
-			msgbox(format(
-				"I can't believe this! My own disciple, of all people!\p"
-				"I'll teach you to break other people's rocks!"
+			msgbox((
+				"I can't believe this!\nMy own disciple, of all people!\p"
+				"I'll teach you to break other\npeople's rocks!"
 			))
 			closemessage
 		case 1:
 			setspeaker(SP_NAME_ROCK_SMASHER)
-			msgbox(format(
+			msgbox((
 				"You're lying! Think I can't tell?\p"
-				"I can't believe this! My own disciple, of all people!\p"
-				"I'll teach you to break other people's rocks!"
+				"I can't believe this!\nMy own disciple, of all people!\p"
+				"I'll teach you to break other\npeople's rocks!"
 			))
 			closemessage
 	}
@@ -250,9 +250,9 @@ script OrchardPath_EventScript_RockSmashBrokeMyRocks {
 	setflag(FLAG_BEAT_ROCK_SMASHER)
 
 	setspeaker(SP_NAME_ROCK_SMASHER)
-	msgbox(format(
+	msgbox((
 		"Your fighting style is incredible! I…\p"
-		"I forgive you! The pupil has surpassed the master!\p"
+		"I forgive you!\nThe pupil has surpassed the master!\p"
 		"Break all the rocks you want!"
 	))
 	closemessage
@@ -373,7 +373,7 @@ script OrchardPath_EventScript_RockSmashRegular {
 			hidemoneybox
 			setspeaker(SP_NAME_ROCK_SMASHER)
 			msgbox((
-				"{CREATE_MUGSHOT MUGSHOT_BATTLE_GUY 0}{FONT_SMALL}Come on, kid, I'm financially struggling here{FONT_NORMAL}…"
+				"{CREATE_MUGSHOT MUGSHOT_BATTLE_GUY 0}{FONT_SMALL}Come on, kid, I'm financially struggling\nhere{FONT_NORMAL}…"
 			))
 			closemessage
 		case 2:

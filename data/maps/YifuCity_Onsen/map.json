@@ -62,7 +62,7 @@
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_YIFU_CITY",
-      "dest_warp_id": "2"
+      "dest_warp_id": "WARP_ID_YIFU_ONSEN"
     },
     {
       "x": 1,

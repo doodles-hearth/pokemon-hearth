@@ -1,8 +1,7 @@
 const VAR_STORY_POINT = VAR_0x8004
 
 script StorySkip_Main {
-	message("WARNING: This will delete your save\ndata!")
-	waitmessage
+	message("Skip to which story point?")
 	dynmultichoice(
 		0,
 		0,
@@ -16,7 +15,7 @@ script StorySkip_Main {
 		"Before badge 1 (Maguro)",
 		"Got badge 1 (Maguro)",
 		"Before delivering (Silveridge)",
-		"Delivered letter (Silveridge)",
+		"Delivered letter (Kura)",
 		"Before badge 2 (Kura)",
 		"Got badge 2 (Kura)",
 		"Before entering hideout (Yifu)",
@@ -31,25 +30,21 @@ script StorySkip_Main {
 	)
 	closemessage
 
-	copyvar(VAR_STORY_POINT, VAR_RESULT)
+	if (var(VAR_RESULT) != MULTI_B_PRESSED) {
+		copyvar(VAR_STORY_POINT, VAR_RESULT)
 
-	setvar(VAR_TEMP_0, 0)
+		// RESETTING SAVE DATA
+		callnative(ResetData_Debug_StorySkip)
 
-	// RESETTING SAVE DATA
-	callnative(ResetData_Debug_StorySkip)
+		// Incrementally setting story flags up to the chosen point
+		setvar(VAR_TEMP_0, 0)
+		while(var(VAR_TEMP_0) <= VAR_STORY_POINT) {
+			call(StorySkip_FlagsAndItems)
+			addvar(VAR_TEMP_0, 1)
+		}
 
-	// while {
-	while(var(VAR_TEMP_0) <= VAR_STORY_POINT) {
-		// buffernumberstring(STR_VAR_1, VAR_TEMP_0)
-		// buffernumberstring(STR_VAR_2, VAR_STORY_POINT)
-		// msgbox("Setting flags\n{STR_VAR_1} / {STR_VAR_2}")
-		// closemessage
-
-		call(StorySkip_FlagsAndItems)
-		addvar(VAR_TEMP_0, 1)
+		call(StorySkip_GiveTeamAndWarp)
 	}
-
-	call(StorySkip_GiveTeamAndWarp)
 }
 
 script StorySkip_GiveTeamAndWarp {
@@ -135,30 +130,244 @@ script StorySkip_GiveTeamAndWarp {
 			warpteleport(MAP_MAGURO_HARBOR, 9, 20)
 		// Before delivering (Silveridge)
 		case 5:
+			givemon(
+				SPECIES_WARTORTLE, level=16, move1=MOVE_POUND, move2=MOVE_BITE, move3=MOVE_BUBBLE, move4=MOVE_WITHDRAW,
+				hpEv=5, atkEv=4, defEv=5, speedEv=14, spAtkEv=2, spDefEv=4,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SEWADDLE_TOKUAN, level=16, move1=MOVE_TACKLE, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=6, atkEv=3, defEv=3, speedEv=7, spAtkEv=1, spDefEv=2,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=15, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=4, atkEv=1, defEv=2, speedEv=7, spAtkEv=1, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
+			givemon(
+				SPECIES_MAKUHITA, level=16, move1=MOVE_FAKE_OUT, move2=MOVE_ARM_THRUST, move3=MOVE_FORCE_PALM, move4=MOVE_FOCUS_ENERGY,
+				hpEv=0, atkEv=1, defEv=2, speedEv=2, spAtkEv=1, spDefEv=0,
+				hpIv=8, atkIv=10, defIv=25, speedIv=22, spAtkIv=6, spDefIv=17
+			)
 			warpteleport(MAP_SILVERIDGE, 24, 7)
-		// Delivered letter (Silveridge)
+		// Delivered letter (Kura)
 		case 6:
+			givemon(
+				SPECIES_WARTORTLE, level=17, move1=MOVE_POUND, move2=MOVE_BITE, move3=MOVE_BUBBLE, move4=MOVE_WITHDRAW,
+				hpEv=5, atkEv=5, defEv=7, speedEv=14, spAtkEv=2, spDefEv=5,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SEWADDLE_TOKUAN, level=16, move1=MOVE_TACKLE, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=6, atkEv=3, defEv=3, speedEv=7, spAtkEv=1, spDefEv=2,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=15, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=4, atkEv=1, defEv=2, speedEv=7, spAtkEv=1, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
+			givemon(
+				SPECIES_MAKUHITA, level=17, move1=MOVE_FAKE_OUT, move2=MOVE_ARM_THRUST, move3=MOVE_FORCE_PALM, move4=MOVE_FOCUS_ENERGY,
+				hpEv=0, atkEv=2, defEv=4, speedEv=2, spAtkEv=1, spDefEv=1,
+				hpIv=8, atkIv=10, defIv=25, speedIv=22, spAtkIv=6, spDefIv=17
+			)
 			warpteleport(MAP_KURA_TOWN, 33, 19)
 		// Before badge 2 (Kura)
 		case 7:
+			givemon(
+				SPECIES_WARTORTLE, level=18, move1=MOVE_POUND, move2=MOVE_BITE, move3=MOVE_BUBBLE, move4=MOVE_WITHDRAW,
+				hpEv=6, atkEv=6, defEv=7, speedEv=16, spAtkEv=3, spDefEv=5,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SWADLOON_TOKUAN, level=19, move1=MOVE_ABSORB, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=7, atkEv=3, defEv=3, speedEv=7, spAtkEv=7, spDefEv=2,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=17, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=4, atkEv=4, defEv=2, speedEv=7, spAtkEv=3, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
+			givemon(
+				SPECIES_MAKUHITA, level=18, move1=MOVE_FAKE_OUT, move2=MOVE_ARM_THRUST, move3=MOVE_FORCE_PALM, move4=MOVE_FOCUS_ENERGY,
+				hpEv=1, atkEv=2, defEv=5, speedEv=4, spAtkEv=1, spDefEv=1,
+				hpIv=8, atkIv=10, defIv=25, speedIv=22, spAtkIv=6, spDefIv=17
+			)
 			warpteleport(MAP_KURA_TOWN_DOJO, 5, 4)
 		// Got badge 2 (Kura)
 		case 8:
+			givemon(
+				SPECIES_WARTORTLE, level=18, move1=MOVE_POUND, move2=MOVE_BITE, move3=MOVE_BUBBLE, move4=MOVE_WITHDRAW,
+				hpEv=6, atkEv=6, defEv=8, speedEv=16, spAtkEv=3, spDefEv=5,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SWADLOON_TOKUAN, level=19, move1=MOVE_ABSORB, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=7, atkEv=3, defEv=4, speedEv=7, spAtkEv=7, spDefEv=2,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=18, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=4, atkEv=5, defEv=2, speedEv=7, spAtkEv=3, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
+			givemon(
+				SPECIES_MAKUHITA, level=19, move1=MOVE_FAKE_OUT, move2=MOVE_ARM_THRUST, move3=MOVE_FORCE_PALM, move4=MOVE_KNOCK_OFF,
+				hpEv=1, atkEv=3, defEv=6, speedEv=4, spAtkEv=1, spDefEv=1,
+				hpIv=8, atkIv=10, defIv=25, speedIv=22, spAtkIv=6, spDefIv=17
+			)
 			warpteleport(MAP_KURA_TOWN, 40, 17)
 		// Before entering hideout (Yifu)
 		case 9:
+			givemon(
+				SPECIES_WARTORTLE, level=21, move1=MOVE_POUND, move2=MOVE_BITE, move3=MOVE_WATER_PULSE, move4=MOVE_WITHDRAW,
+				hpEv=7, atkEv=12, defEv=10, speedEv=18, spAtkEv=6, spDefEv=8,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SWADLOON_TOKUAN, level=20, move1=MOVE_ABSORB, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=7, atkEv=8, defEv=4, speedEv=8, spAtkEv=10, spDefEv=3,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=20, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=6, atkEv=6, defEv=2, speedEv=8, spAtkEv=5, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
+			givemon(
+				SPECIES_MAKUHITA, level=21, move1=MOVE_FAKE_OUT, move2=MOVE_ARM_THRUST, move3=MOVE_FORCE_PALM, move4=MOVE_KNOCK_OFF,
+				hpEv=1, atkEv=6, defEv=8, speedEv=5, spAtkEv=1, spDefEv=4,
+				hpIv=8, atkIv=10, defIv=25, speedIv=22, spAtkIv=6, spDefIv=17
+			)
+			givemon(
+				SPECIES_DROWZEE, level=21, move1=MOVE_POISON_GAS, move2=MOVE_HYPNOSIS, move3=MOVE_DISABLE, move4=MOVE_CONFUSION,
+				hpEv=1, atkEv=4, defEv=4, speedEv=0, spAtkEv=6, spDefEv=5,
+				hpIv=22, atkIv=5, defIv=7, speedIv=15, spAtkIv=20, spDefIv=12
+			)
+			giveegg(SPECIES_TOXEL_TOKUAN, METLOC_EGG_SHAMISEN)
 			warpteleport(MAP_YIFU_CITY, 7, 39)
 		// Before hideout boss (Yifu)
 		case 10:
+			givemon(
+				SPECIES_WARTORTLE, level=22, move1=MOVE_POUND, move2=MOVE_BITE, move3=MOVE_WATER_PULSE, move4=MOVE_RAPID_SPIN,
+				hpEv=7, atkEv=12, defEv=10, speedEv=23, spAtkEv=7, spDefEv=8,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SWADLOON_TOKUAN, level=21, move1=MOVE_ABSORB, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=7, atkEv=10, defEv=4, speedEv=9, spAtkEv=10, spDefEv=4,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=20, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=6, atkEv=6, defEv=2, speedEv=8, spAtkEv=5, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
+			givemon(
+				SPECIES_MAKUHITA, level=22, move1=MOVE_FAKE_OUT, move2=MOVE_VITAL_THROW, move3=MOVE_FORCE_PALM, move4=MOVE_KNOCK_OFF,
+				hpEv=1, atkEv=6, defEv=8, speedEv=6, spAtkEv=1, spDefEv=6,
+				hpIv=8, atkIv=10, defIv=25, speedIv=22, spAtkIv=6, spDefIv=17
+			)
+			givemon(
+				SPECIES_DROWZEE, level=21, move1=MOVE_POISON_GAS, move2=MOVE_HYPNOSIS, move3=MOVE_DISABLE, move4=MOVE_CONFUSION,
+				hpEv=1, atkEv=4, defEv=4, speedEv=4, spAtkEv=7, spDefEv=5,
+				hpIv=22, atkIv=5, defIv=7, speedIv=15, spAtkIv=20, spDefIv=12
+			)
+			giveegg(SPECIES_TOXEL_TOKUAN, METLOC_EGG_SHAMISEN)
 			warpteleport(MAP_CROBAT_HIDEOUT_1F, 31, 45)
 		// Cleared hideout (Yifu)
 		case 11:
+			givemon(
+				SPECIES_WARTORTLE, level=24, move1=MOVE_POUND, move2=MOVE_BITE, move3=MOVE_WATER_PULSE, move4=MOVE_RAPID_SPIN,
+				hpEv=7, atkEv=12, defEv=10, speedEv=25, spAtkEv=10, spDefEv=8,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SWADLOON_TOKUAN, level=21, move1=MOVE_ABSORB, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=7, atkEv=10, defEv=4, speedEv=9, spAtkEv=11, spDefEv=4,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=20, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=6, atkEv=6, defEv=2, speedEv=8, spAtkEv=5, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
+			givemon(
+				SPECIES_MAKUHITA, level=22, move1=MOVE_FAKE_OUT, move2=MOVE_VITAL_THROW, move3=MOVE_FORCE_PALM, move4=MOVE_KNOCK_OFF,
+				hpEv=1, atkEv=6, defEv=8, speedEv=6, spAtkEv=1, spDefEv=6,
+				hpIv=8, atkIv=10, defIv=25, speedIv=22, spAtkIv=6, spDefIv=17
+			)
+			givemon(
+				SPECIES_DROWZEE, level=21, move1=MOVE_POISON_GAS, move2=MOVE_HYPNOSIS, move3=MOVE_DISABLE, move4=MOVE_CONFUSION,
+				hpEv=1, atkEv=4, defEv=4, speedEv=4, spAtkEv=7, spDefEv=5,
+				hpIv=22, atkIv=5, defIv=7, speedIv=15, spAtkIv=20, spDefIv=12
+			)
+			giveegg(SPECIES_TOXEL_TOKUAN, METLOC_EGG_SHAMISEN)
 			warpteleport(MAP_YIFU_CITY, 33, 13)
 		// Before badge 3 (Yifu)
 		case 12:
+			givemon(
+				SPECIES_WARTORTLE, level=25, move1=MOVE_POUND, move2=MOVE_BITE, move3=MOVE_WATER_PULSE, move4=MOVE_RAPID_SPIN,
+				hpEv=8, atkEv=12, defEv=10, speedEv=31, spAtkEv=10, spDefEv=8,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SWADLOON_TOKUAN, level=25, move1=MOVE_ABSORB, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=8, atkEv=10, defEv=6, speedEv=15, spAtkEv=15, spDefEv=4,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_TAILLOW, level=20, move1=MOVE_PECK, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=6, atkEv=6, defEv=2, speedEv=8, spAtkEv=5, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
+			givemon(
+				SPECIES_MAKUHITA, level=23, move1=MOVE_FAKE_OUT, move2=MOVE_VITAL_THROW, move3=MOVE_FORCE_PALM, move4=MOVE_KNOCK_OFF,
+				hpEv=1, atkEv=6, defEv=8, speedEv=6, spAtkEv=5, spDefEv=6,
+				hpIv=8, atkIv=10, defIv=25, speedIv=22, spAtkIv=6, spDefIv=17
+			)
+			givemon(
+				SPECIES_DROWZEE, level=21, move1=MOVE_POISON_GAS, move2=MOVE_HYPNOSIS, move3=MOVE_DISABLE, move4=MOVE_CONFUSION,
+				hpEv=1, atkEv=4, defEv=4, speedEv=4, spAtkEv=7, spDefEv=5,
+				hpIv=22, atkIv=5, defIv=7, speedIv=15, spAtkIv=20, spDefIv=12
+			)
+			giveegg(SPECIES_TOXEL_TOKUAN, METLOC_EGG_SHAMISEN)
 			warpteleport(MAP_YIFU_CITY_DOJO, 24, 4)
 		// Got badge 3 (Yifu)
 		case 13:
+			givemon(
+				SPECIES_WARTORTLE, level=26, move1=MOVE_POUND, move2=MOVE_BITE, move3=MOVE_WATER_PULSE, move4=MOVE_RAPID_SPIN,
+				hpEv=8, atkEv=17, defEv=12, speedEv=29, spAtkEv=20, spDefEv=8,
+				hpIv=23, atkIv=20, defIv=11, speedIv=3, spAtkIv=20, spDefIv=3
+			)
+			givemon(
+				SPECIES_SWADLOON_TOKUAN, level=26, move1=MOVE_ABSORB, move2=MOVE_NUZZLE, move3=MOVE_BUG_BITE, move4=MOVE_RAZOR_LEAF,
+				hpEv=10, atkEv=16, defEv=6, speedEv=16, spAtkEv=17, spDefEv=4,
+				hpIv=6, atkIv=9, defIv=16, speedIv=9, spAtkIv=9, spDefIv=11
+			)
+			givemon(
+				SPECIES_SWELLOW, level=24, move1=MOVE_AERIAL_ACE, move2=MOVE_GROWL, move3=MOVE_FOCUS_ENERGY, move4=MOVE_QUICK_ATTACK,
+				hpEv=9, atkEv=9, defEv=2, speedEv=12, spAtkEv=8, spDefEv=1,
+				hpIv=31, atkIv=17, defIv=21, speedIv=28, spAtkIv=13, spDefIv=2
+			)
+			givemon(
+				SPECIES_MAKUHITA, level=22, move1=MOVE_FAKE_OUT, move2=MOVE_VITAL_THROW, move3=MOVE_FORCE_PALM, move4=MOVE_KNOCK_OFF,
+				hpEv=1, atkEv=6, defEv=9, speedEv=6, spAtkEv=1, spDefEv=7,
+				hpIv=8, atkIv=10, defIv=25, speedIv=22, spAtkIv=6, spDefIv=17
+			)
+			givemon(
+				SPECIES_DROWZEE, level=22, move1=MOVE_POISON_GAS, move2=MOVE_HYPNOSIS, move3=MOVE_DISABLE, move4=MOVE_CONFUSION,
+				hpEv=2, atkEv=6, defEv=7, speedEv=4, spAtkEv=8, spDefEv=6,
+				hpIv=22, atkIv=5, defIv=7, speedIv=15, spAtkIv=20, spDefIv=12
+			)
+			givemon(
+				SPECIES_TOXEL_TOKUAN, level=1, move1=MOVE_TEARFUL_LOOK, move2=MOVE_GROWL, move3=MOVE_FLAIL, move4=MOVE_ACID,
+				hpEv=0, atkEv=0, defEv=0, speedEv=0, spAtkEv=0, spDefEv=0,
+				hpIv=19, atkIv=8, defIv=15, speedIv=7, spAtkIv=15, spDefIv=9
+			)
 			warpteleport(MAP_YIFU_CITY, 3)
 		// Before badge 4 (Hanabi)
 		case 14:
@@ -279,12 +488,12 @@ script StorySkip_FlagsAndItems_BeatNatsuki1_To_BeforeBadge1 {
 	setflag(FLAG_RECEIVED_SILK_SCARF)
 	setvar(VAR_CROBAT_SHADOWS_FIRST_ENCOUNTERS_STATE, 4)
 	setflag(FLAG_VISITED_MAGURO_HARBOR)
+	setvar(VAR_0x8008, 1)
+	call(Common_EventScript_SetGymTrainers)
 }
 
 script StorySkip_FlagsAndItems_BeforeBadge1_To_GotBadge1 {
 	setflag(FLAG_BADGE01_GET)
-	setvar(VAR_0x8008, 1)
-	call(Common_EventScript_SetGymTrainers)
 	setmemoryall(MEMORY_BEAT_DOJO)
 	setvar(VAR_DECAY_BEACHBOUND_ROUTE, 1)
 	setflag(FLAG_KURA_DOJO_CLOSED)
@@ -298,6 +507,9 @@ script StorySkip_FlagsAndItems_BeforeBadge1_To_GotBadge1 {
 script StorySkip_FlagsAndItems_GotBadge1_To_BeforeDelivery {
 	setvar(VAR_DECAY_BEACHBOUND_ROUTE, 5)
 	setflag(FLAG_VISITED_SILVERIDGE)
+	
+	additem(ITEM_TM_PSYBEAM)
+	additem(ITEM_MOON_STONE)
 }
 
 script StorySkip_FlagsAndItems_BeforeDelivery_To_DeliveredLetter {
@@ -306,27 +518,32 @@ script StorySkip_FlagsAndItems_BeforeDelivery_To_DeliveredLetter {
 	clearflag(FLAG_KURA_DOJO_CLOSED)
 	setflag(FLAG_HIDE_BONSAI_SHOP_OWNER)
 
-	additem(ITEM_EXP_SHARE)
 	removeitem(ITEM_LETTER)
+	additem(ITEM_EXP_SHARE)
+	additem(ITEM_SOFT_SAND)
 }
 
 script StorySkip_FlagsAndItems_DeliveredLetter_To_BeforeBadge2 {
 	setflag(FLAG_MET_HANA_GYM)
+	setvar(VAR_0x8008, 2)
+	call(Common_EventScript_SetGymTrainers)
 }
 
 script StorySkip_FlagsAndItems_BeforeBadge2_To_GotBadge2 {
 	setflag(FLAG_BADGE02_GET)
-	setvar(VAR_0x8008, 2)
-	call(Common_EventScript_SetGymTrainers)
 	setmemoryall(MEMORY_BEAT_DOJO)
 
 	additem(ITEM_TM_WEATHER_BALL)
 }
 
 script StorySkip_FlagsAndItems_GotBadge2_To_BeforeHideout {
+	setflag(FLAG_RECEIVED_SECRET_POWER)
 	setflag(FLAG_VISITED_YIFU_CITY)
+	setroutechallengestate(ROUTE_CHALLENGE_WHITESLATE_YIFU, ROUTE_CHALLENGE_STATE_SUCCESS)
 	setflag(FLAG_TRIGGERED_LOCKDOWN)
 	setflag(FLAG_HIDE_HARIKO_YIFU_CITY)
+
+	additem(ITEM_TM_SECRET_POWER)
 }
 
 script StorySkip_FlagsAndItems_BeforeHideout_To_BeforeHideoutBoss {
@@ -346,20 +563,25 @@ script StorySkip_FlagsAndItems_BeforeHideoutBoss_To_ClearedHideout {
 }
 
 script StorySkip_FlagsAndItems_ClearedHideout_To_BeforeBadge3 {
+	setflag(FLAG_OBTAINED_DESTINY_KNOT)
 	setvar(VAR_YIFU_DOJO_STATE, 3)
+	setvar(VAR_0x8008, 3)
+	call(Common_EventScript_SetGymTrainers)
+
+	additem(ITEM_DESTINY_KNOT)
 }
 
 script StorySkip_FlagsAndItems_BeforeBadge3_To_GotBadge3 {
 	setflag(FLAG_BADGE03_GET)
 	setmemoryall(MEMORY_BEAT_DOJO)
-	setvar(VAR_0x8008, 3)
-	call(Common_EventScript_SetGymTrainers)
 
 	additem(ITEM_TM_X_SCISSOR)
 }
 
 script StorySkip_FlagsAndItems_GotBadge3_To_BeforeBadge4 {
 	setflag(FLAG_VISITED_HANABI_CITY)
+	setvar(VAR_0x8008, 4)
+	call(Common_EventScript_SetGymTrainers)
 
 	additem(ITEM_SECRET_SMASH)
 	additem(ITEM_TM_PEBBLE_CRUSH)
@@ -369,8 +591,6 @@ script StorySkip_FlagsAndItems_BeforeBadge4_To_BeatGym4 {
 	setflag(FLAG_HIDE_XIAO_HUO_DOJO)
 	setvar(VAR_WAILORD_QUEST_STATE, 1)
 	setmemoryall(MEMORY_BEAT_DOJO)
-	setvar(VAR_0x8008, 4)
-	call(Common_EventScript_SetGymTrainers)
 }
 
 script StorySkip_FlagsAndItems_BeatGym4_To_BeforeEnteringWailord {
@@ -381,9 +601,6 @@ script StorySkip_FlagsAndItems_BeforeEnteringWailord_To_EscapedWailord {
 	setvar(VAR_WAILORD_QUEST_STATE, 8)
 	setmemoryall(MEMORY_INSIDE_WAILORD)
 	setflag(FLAG_BADGE04_GET)
-    setmemoryall(MEMORY_BEAT_DOJO)
-	setvar(VAR_0x8008, 4)
-	call(Common_EventScript_SetGymTrainers)
 
 	additem(ITEM_SECRET_SURF)
 	additem(ITEM_TM_SPLASH)

@@ -180,8 +180,9 @@ script CrobatHideout_1F_EventScript_GruntDoubleGuy {
 		format("Yer ruinin' everythin'!")
 	)
 	setspeaker(SP_NAME_ZUBAT_GRUNT)
-	msgbox(format(
-		"{CREATE_MUGSHOT MUGSHOT_ZUBAT 0}Our boss takes good care of us! Everythin' was fine an' dandy 'til you showed up!"
+	msgbox((
+		"{CREATE_MUGSHOT MUGSHOT_ZUBAT 0}Our boss takes good care of us!\p"
+		"Everythin' was fine an' dandy 'til\nyou showed up!"
 	))
 	closemessage
 	end
@@ -190,13 +191,11 @@ script CrobatHideout_1F_EventScript_GruntDoubleGuy {
 script CrobatHideout_1F_EventScript_GruntNearReunionRoom {
 	trainerbattle_single(
 		TRAINER_GRUNT_CROBAT_HIDEOUT_6,
-		format(
-			"{CREATE_MUGSHOT MUGSHOT_ZUBAT 0}This is our super secret hideout! Yer not wanted 'ere!"
-			),
-		format("Stop! I'll tell ya a secret!")
+		"{CREATE_MUGSHOT MUGSHOT_ZUBAT 0}This is our super secret hideout!\nYer not wanted 'ere!",
+		("Stop! I'll tell ya a secret!")
 	)
 	setspeaker(SP_NAME_ZUBAT_GRUNT)
-	msgbox(format(
+	msgbox((
 		"{CREATE_MUGSHOT MUGSHOT_ZUBAT 0}Go up, left, down, left to find our\nnap room!"
 	))
 	closemessage
@@ -312,16 +311,16 @@ script CrobatHideout_1F_EventScript_PosterFeedPoochyena {
 }
 
 script CrobatHideout_1F_EventScript_PosterReunionRoom {
-    msgbox(format(
-		"“BELIEVE IN YOURSELF\n"
-		"Be the kind of criminal you want to be!”\p"
-		"There is a doodle of a Woobat in a corner."
+    msgbox((
+		"“BELIEVE IN YOURSELF\p"
+		"Be the kind of criminal you want to\nbe!”\p"
+		"There is a doodle of a Woobat in a\ncorner."
 	), MSGBOX_SIGN)
 }
 
 script CrobatHideout_1F_EventScript_Plan {
-    msgbox(format(
-		"Looks like a brainstorming session was interrupted.\p"
+    msgbox((
+		"Looks like a brainstorming session\nwas interrupted.\p"
 		"“How to steal more efficiently”…"
 	), MSGBOX_SIGN)
 }
@@ -463,9 +462,9 @@ script CrobatHideout_1F_Trigger_4V1 {
 
 script CrobatHideout_1F_SamuraiOffersHelp {
 	setspeaker(SP_NAME_GUARDIAN)
-	msgbox(format(
-		"{CREATE_MUGSHOT MUGSHOT_SAMURAI 0}You sure are elusive! I finally caught up with your trail!\p"
-		"Good work finding their lair, we'd been on the lookout for a while!"
+	msgbox((
+		"{CREATE_MUGSHOT MUGSHOT_SAMURAI 0}You sure are elusive!\nI finally caught up with your trail!\p"
+		"Good work finding their lair, we'd\nbeen on the lookout for a while!"
 	))
 	closemessage
 
@@ -536,7 +535,7 @@ script CrobatHideout_1F_BattleSamuraiBackToBack {
 	fadescreenswapbuffers(FADE_FROM_BLACK)
 
 	setspeaker(SP_NAME_GUARDIAN)
-	msgbox(format(
+	msgbox((
 		"{CREATE_MUGSHOT MUGSHOT_SAMURAI 0}Right! Follow me, {PLAYER}!"
 	))
 	closemessage
@@ -561,7 +560,7 @@ script CrobatHideout_1F_EnteredBossRoomWithSamurai {
 	applymovement(LOCALID_KEVIN, moves(walk_in_place_fast_up))
 	waitmovement(LOCALID_KEVIN)
 	setspeaker(SP_NAME_ZUBAT_GRUNT)
-	msgbox(format(
+	msgbox((
 		"{CREATE_MUGSHOT MUGSHOT_KEVIN 0}Boss, uh, the intruder's 'ere!"
 	))
 	closemessage

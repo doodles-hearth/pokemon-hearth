@@ -830,7 +830,7 @@ Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
 Battle Type: Singles
-AI: Check Bad Move
+AI: Check Bad Move / Try To Faint
 
 Shuppet
 Level: 15
@@ -8358,6 +8358,7 @@ Pic: Gardener
 Gender: Female
 Music: Female
 Battle Type: Singles
+Items: Supergiri
 AI: Basic Trainer
 
 Nuzleaf

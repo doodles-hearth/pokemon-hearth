@@ -271,7 +271,7 @@
       "y": 47,
       "elevation": 0,
       "dest_map": "MAP_YIFU_CITY",
-      "dest_warp_id": "3"
+      "dest_warp_id": "WARP_ID_YIFU_DOJO"
     },
     {
       "x": 4,

@@ -162,7 +162,8 @@ script BeachboundRoute_Decay_EventScript_BeanDialogue {
 
 	setspeaker(SP_NAME_NATSUKI)
 	msgboxcontig(
-		"{CREATE_MUGSHOT MUGSHOT_NATSUKI 0}BLECH!\p{PLAYER}!\nWhy the heck is everything rotting?!"
+		"{CREATE_MUGSHOT MUGSHOT_NATSUKI 0}BLECH!\p{PLAYER}!\nWhy the heck is everything rotting?!",
+		mute=TRUE
 	)
 	playse(SE_PIN)
 	applymovement(LOCALID_BEACHBOUND_DECAY_NATSUKI, moves(emote_sad))

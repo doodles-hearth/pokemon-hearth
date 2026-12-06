@@ -418,8 +418,9 @@ script WhiteslateRoute_Trigger_SecretBase {
 	playse(SE_PIN)
 	applymovement(LOCALID_SECRET_BASE_MAN, moves(emote_sad))
 	setspeaker(SP_NAME_MAN)
-	msgbox(format(
-		"Oh, man! You were here this whole time?\NMy secret base is no longer secret!"
+	msgbox((
+		"Oh, man!\nYou were here this whole time?\p"
+		"My secret base is no longer secret!"
 	))
 	
 	dynmultichoice(
