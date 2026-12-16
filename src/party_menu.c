@@ -5954,7 +5954,7 @@ static void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
         break;
     case MENU_B_PRESSED:
         PlaySE(SE_SELECT);
-        // fallthrough
+        [[fallthrough]];
     case 1:
         GetMonNickname(mon, gStringVar1);
         StringCopy(gStringVar2, GetMoveName(gPartyMenu.data1));
@@ -8599,9 +8599,17 @@ void CursorCb_MoveItemCallback(u8 taskId)
             CopyItemName(item1, gStringVar2);
             StringExpandPlaceholders(buffer, gText_XsYAnd);
 
-            StringAppend(buffer, gText_XsYWereSwapped);
             GetMonNickname(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId2], gStringVar1);
             CopyItemName(item2, gStringVar2);
+            StringExpandPlaceholders(gStringVar4, gText_XsYWereSwapped);
+            if (GetStringWidth(FONT_NORMAL, gStringVar4, 0) > GetWindowAttribute(WIN_MSG, WINDOW_WIDTH) * TILE_WIDTH)
+            {
+                StringAppend(buffer, COMPOUND_STRING("{STR_VAR_1}'s {STR_VAR_2}\lwere swapped!{PAUSE_UNTIL_PRESS}"));
+            }
+            else
+            {
+                StringAppend(buffer, gText_XsYWereSwapped);
+            }
             StringExpandPlaceholders(gStringVar4, buffer);
         }
 
