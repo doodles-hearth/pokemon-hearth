@@ -637,7 +637,7 @@ void HandleAction_UseMove(void)
     }
 
     SetTypeBeforeUsingMove(gChosenMove, gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker));
-    gBattleStruct->baseMove = gCurrentMove;
+    gBattleStruct->baseMove = gBattleStruct->baseMoves[gBattlerAttacker] = gCurrentMove;
 
     // check Z-Move used
     if (gimmick == GIMMICK_Z_MOVE
@@ -3743,7 +3743,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 gBattleScripting.battler = GetPartnerBattler(battler);
                 if (IsBattlerAlive(gBattleScripting.battler)
                  && gBattleMons[gBattleScripting.battler].status1 & STATUS1_ANY
-                 && RandomPercentage(RNG_HEALER, 30))
+                 && RandomPercentage(RNG_HEALER, GetConfig(B_HEALER) >= GEN_CHAMPIONS ? 50 : 30))
                 {
                     BattleScriptCall(BattleScript_HealerActivates);
                     effect++;
@@ -4347,7 +4347,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         {
         case ABILITY_POISON_TOUCH:
             if (IsBattlerAlive(battler)
-             && !IsMoveEffectBlockedByTarget(GetBattlerAbility(battler))
+             && !IsMoveEffectBlockedByTarget(battler, GetBattlerAbility(battler), GetBattlerHoldEffect(battler))
              && CanBePoisoned(gBattlerAttacker, battler, gLastUsedAbility, GetBattlerAbility(battler))
              && IsMoveMakingContact(gBattlerAttacker, battler, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker), move)
              && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES) // Need to actually hit the target
@@ -4365,7 +4365,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (gBattleStruct->battlerState[battler].toxicChainActivates)
             {
                 gBattleStruct->battlerState[battler].toxicChainActivates = FALSE;
-                if (!IsMoveEffectBlockedByTarget(GetBattlerAbility(battler)))
+                if (!IsMoveEffectBlockedByTarget(battler, GetBattlerAbility(battler), GetBattlerHoldEffect(battler)))
                 {
                     gEffectBattler = battler;
                     gBattleScripting.battler = gBattlerAttacker;
@@ -6149,18 +6149,6 @@ enum ProtectType GetProtectType(enum ProtectMethod method)
     return FALSE;
 }
 
-enum InverseBattleCheck
-{
-    INVERSE_BATTLE,
-    NOT_INVERSE_BATTLE
-};
-
-enum IronBallCheck
-{
-    CHECK_IRON_BALL,
-    IGNORE_IRON_BALL
-};
-
 static bool32 IsBattlerUngroundedByAbilityItemOrEffect(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect)
 {
     if (gBattleMons[battler].volatiles.telekinesis)
@@ -6174,7 +6162,7 @@ static bool32 IsBattlerUngroundedByAbilityItemOrEffect(enum BattlerId battler, e
     return FALSE;
 }
 
-static bool32 IsBattlerGroundedInverseCheck(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum InverseBattleCheck checkInverse, bool32 isAnticipation)
+static bool32 IsBattlerGroundedInternal(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, bool32 isAnticipation)
 {
     if (holdEffect == HOLD_EFFECT_IRON_BALL)
         return TRUE;
@@ -6186,14 +6174,13 @@ static bool32 IsBattlerGroundedInverseCheck(enum BattlerId battler, enum Ability
         return TRUE;
     if (IsBattlerUngroundedByAbilityItemOrEffect(battler, ability, holdEffect))
         return FALSE;
-    if (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING) && (checkInverse != INVERSE_BATTLE || !FlagGet(B_FLAG_INVERSE_BATTLE)))
+    if (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING))
         return FALSE;
     return TRUE;
 }
-
 bool32 IsBattlerGrounded(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect)
 {
-    return IsBattlerGroundedInverseCheck(battler, ability, holdEffect, NOT_INVERSE_BATTLE, FALSE);
+    return IsBattlerGroundedInternal(battler, ability, holdEffect, FALSE);
 }
 
 u32 GetMoveSlot(enum Move *moves, enum Move move)
@@ -6561,19 +6548,25 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         basePower += (CountBattlerStatIncreases(battlerAtk, TRUE) * 20);
         break;
     case EFFECT_ELECTRO_BALL:
-        speed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]) / GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef]);
-        if (speed >= ARRAY_COUNT(sSpeedDiffPowerTable))
-            speed = ARRAY_COUNT(sSpeedDiffPowerTable) - 1;
-        basePower = sSpeedDiffPowerTable[speed];
-        break;
+        {
+            u32 targetSpeed = GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef]);
+
+            basePower = 40;
+            if (targetSpeed != 0)
+            {
+                speed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]) / targetSpeed;
+                if (speed >= ARRAY_COUNT(sSpeedDiffPowerTable))
+                    speed = ARRAY_COUNT(sSpeedDiffPowerTable) - 1;
+                basePower = sSpeedDiffPowerTable[speed];
+            }
+            break;
+        }
     case EFFECT_GYRO_BALL:
         {
             u32 attackerSpeed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]);
-            if (attackerSpeed == 0)
-            {
-                basePower = 1;
-            }
-            else
+
+            basePower = 1;
+            if (attackerSpeed != 0)
             {
                 basePower = ((25 * GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef])) / attackerSpeed) + 1;
                 if (basePower > 150)
@@ -8320,9 +8313,10 @@ static bool32 IsCriticalHit(struct DamageContext *ctx)
         isCrit = RandomChance(RNG_CRITICAL_HIT, 1, GetCriticalHitOdds(critChance));
 
     // Counter for IF_CRITICAL_HITS_GE evolution condition.
-    if (isCrit && IsOnPlayerSide(ctx->battlerAtk)
-     && !HasAnyBattleFlags(BATTLE_TYPE_MULTI) && GetBattlerPosition(ctx->battlerAtk) == B_POSITION_PLAYER_LEFT)
+    if (isCrit && BattlerIsPlayer(ctx->battlerAtk))
+    {
         gPartyCriticalHits[gBattlerPartyIndexes[ctx->battlerAtk]]++;
+    }
 
     gSpecialStatuses[ctx->battlerDef].criticalHit = isCrit;
     return isCrit;
@@ -8434,29 +8428,45 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
     }
 
     if (ctx->moveType == TYPE_PSYCHIC && defType == TYPE_DARK && gBattleMons[ctx->battlerDef].volatiles.miracleEye && mod == UQ_4_12(0.0))
-        mod = UQ_4_12(1.0);
-    if (GetMoveEffect(ctx->move) == EFFECT_SUPER_EFFECTIVE_ON_ARG && defType == GetMoveArgType(ctx->move) && !ctx->isAnticipation)
-        mod = UQ_4_12(2.0);
-    if (ctx->moveType == TYPE_GROUND && defType == TYPE_FLYING && IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef]) && mod == UQ_4_12(0.0))
-        mod = UQ_4_12(1.0);
-    if (ctx->moveType == TYPE_STELLAR && GetActiveGimmick(ctx->battlerDef) == GIMMICK_TERA)
-        mod = UQ_4_12(2.0);
-
-    // B_WEATHER_STRONG_WINDS weakens Super Effective moves against Flying-type Pokémon
-    if (ctx->weather & B_WEATHER_STRONG_WINDS && !ctx->isAnticipation)
     {
-        if (defType == TYPE_FLYING && mod >= UQ_4_12(2.0))
-            mod = UQ_4_12(1.0);
+        mod = UQ_4_12(1.0);
     }
 
-    if (mod > UQ_4_12(0.0) && ShouldTeraShellDistortTypeMatchups(ctx))
+    if (GetMoveEffect(ctx->move) == EFFECT_SUPER_EFFECTIVE_ON_ARG && defType == GetMoveArgType(ctx->move) && !ctx->isAnticipation)
     {
-        mod = UQ_4_12(0.5);
-        if (ctx->updateFlags)
+        mod = UQ_4_12(2.0);
+    }
+
+    if (ctx->moveType == TYPE_GROUND)
+    {
+        bool32 isNotGrounded = defType == TYPE_FLYING
+                            && IsBattlerGroundedInternal(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], ctx->isAnticipation)
+                            && mod == UQ_4_12(0.0);
+
+        // Iron Ball ignores type modifiers for flying-type mons if it is the only source of grounding
+        bool32 isIronBall = GetConfig(B_IRON_BALL) >= GEN_5
+                         && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_IRON_BALL
+                         && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING)
+                         && !IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], HOLD_EFFECT_NONE); // We want to ignore Iron Ball so skip item check
+                                                                                                                    //
+        if (isNotGrounded || isIronBall)
         {
-            gSpecialStatuses[ctx->battlerDef].teraShellAbilityDone = TRUE;
-            RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
+            mod = UQ_4_12(1.0);
         }
+    }
+
+    if (ctx->moveType == TYPE_STELLAR && GetActiveGimmick(ctx->battlerDef) == GIMMICK_TERA)
+    {
+        mod = UQ_4_12(2.0);
+    }
+
+    // B_WEATHER_STRONG_WINDS weakens Super Effective moves against Flying-type Pokémon
+    if (ctx->weather & B_WEATHER_STRONG_WINDS
+     && defType == TYPE_FLYING
+     && !ctx->isAnticipation
+     && mod >= UQ_4_12(2.0))
+    {
+        mod = UQ_4_12(1.0);
     }
 
     *modifier = uq4_12_multiply(*modifier, mod);
@@ -8540,9 +8550,9 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
             modifier = UQ_4_12(0.0);
     }
     else if (ctx->moveType == TYPE_GROUND
-        && !IsBattlerGroundedInverseCheck(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], INVERSE_BATTLE, ctx->isAnticipation)
-        && !(MoveIgnoresTypeIfFlyingAndUngrounded(ctx->move))
-        && !(ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING) && !IsBattlerUngroundedByAbilityItemOrEffect(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef])))
+          && !(MoveIgnoresTypeIfFlyingAndUngrounded(ctx->move))
+          && !IsBattlerGroundedInternal(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], ctx->isAnticipation)
+          && IsBattlerUngroundedByAbilityItemOrEffect(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef]))
     {
         modifier = UQ_4_12(0.0);
         if (ctx->updateFlags && (ctx->abilities[ctx->battlerDef] == ABILITY_LEVITATE || ctx->abilities[ctx->battlerDef] == ABILITY_EELEVATE))
@@ -8570,19 +8580,8 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
         modifier = UQ_4_12(1.0);
     }
 
-    // Iron Ball ignores type modifiers for flying-type mons if it is the only source of grounding
-    if (GetConfig(B_IRON_BALL) >= GEN_5
-        && ctx->moveType == TYPE_GROUND
-        && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_IRON_BALL
-        && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING)
-        && !IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], HOLD_EFFECT_NONE) // We want to ignore Iron Ball so skip item check
-        && !FlagGet(B_FLAG_INVERSE_BATTLE))
-    {
-        modifier = UQ_4_12(1.0);
-    }
-
     if (((ctx->abilities[ctx->battlerDef] == ABILITY_WONDER_GUARD && modifier <= UQ_4_12(1.0) && !isPresentHealing)
-        || (ctx->abilities[ctx->battlerDef] == ABILITY_TELEPATHY && ctx->battlerDef == GetPartnerBattler(ctx->battlerAtk)))
+     || (ctx->abilities[ctx->battlerDef] == ABILITY_TELEPATHY && ctx->battlerDef == GetPartnerBattler(ctx->battlerAtk)))
         && GetMovePower(ctx->move) != 0)
     {
         modifier = UQ_4_12(0.0);
@@ -8634,6 +8633,17 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
             ctx->moveType = GetMoveArgType(ctx->move);
             modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
             ctx->moveType = primaryType;
+        }
+
+        // Tera Shell overrides the whole move's effectiveness, including Tar Shot, but not immunity.
+        if (modifier > UQ_4_12(0.0) && ShouldTeraShellDistortTypeMatchups(ctx))
+        {
+            modifier = UQ_4_12(0.5);
+            if (ctx->updateFlags)
+            {
+                gSpecialStatuses[ctx->battlerDef].teraShellAbilityDone = TRUE;
+                RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
+            }
         }
     }
 
@@ -8716,7 +8726,7 @@ uq4_12_t GetOverworldTypeEffectiveness(struct Pokemon *mon, enum Type moveType)
 
 uq4_12_t GetTypeModifier(enum Type atkType, enum Type defType)
 {
-    if (B_FLAG_INVERSE_BATTLE != 0 && FlagGet(B_FLAG_INVERSE_BATTLE))
+    if (FlagGet(B_FLAG_INVERSE_BATTLE))
         return GetInverseTypeMultiplier(gTypeEffectivenessTable[atkType][defType]);
     return gTypeEffectivenessTable[atkType][defType];
 }
@@ -9058,6 +9068,8 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
 
     if (targetSpecies != currentSpecies)
     {
+        enum Ability currentAbility = gBattleMons[battler].ability;
+        enum Ability currSpeciesAbility = GetAbilityBySpecies(currentSpecies, GetMonData(mon, MON_DATA_ABILITY_NUM));
         // Saves the original species on the first form change.
         if (GetBattlerPartyState(battler)->changedSpecies == SPECIES_NONE)
             GetBattlerPartyState(battler)->changedSpecies = gBattleMons[battler].species;
@@ -9070,6 +9082,20 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
         if (GetConfig(B_FLASH_FIRE_PERSISTS) < GEN_CHAMPIONS)
             gBattleMons[battler].volatiles.flashFireBoosted = FALSE;
         RecalcBattlerStats(battler, mon, method == FORM_CHANGE_BATTLE_GIGANTAMAX);
+
+        if (!gSpeciesInfo[targetSpecies].isMegaEvolution && currSpeciesAbility == gBattleMons[battler].ability)
+        {
+            gBattleMons[battler].ability = currentAbility;
+        }
+        else if (gBattleMons[battler].ability != currentAbility)
+        {
+            // Remove flags from the original ability
+            enum Ability newAbility = gBattleMons[battler].ability;
+            gBattleMons[battler].ability = currentAbility;
+            RemoveAbilityFlags(battler);
+            gBattleMons[battler].ability = newAbility;
+        }
+
         UpdateTruantToggleForAbilityChange(battler, oldAbility);
         return TRUE;
     }
@@ -9832,15 +9858,14 @@ bool32 CanTargetBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
     return TRUE;
 }
 
-void CopyMonLevelAndBaseStatsToBattleMon(enum BattlerId battler, struct Pokemon *mon, bool32 updateSpeedStat)
+void CopyMonLevelAndBaseStatsToBattleMon(enum BattlerId battler, struct Pokemon *mon)
 {
     gBattleMons[battler].level = GetMonData(mon, MON_DATA_LEVEL);
     gBattleMons[battler].hp = GetMonData(mon, MON_DATA_HP);
     gBattleMons[battler].maxHP = GetMonData(mon, MON_DATA_MAX_HP);
     gBattleMons[battler].attack = GetMonData(mon, MON_DATA_ATK);
     gBattleMons[battler].defense = GetMonData(mon, MON_DATA_DEF);
-    if (updateSpeedStat)
-        gBattleMons[battler].speed = GetMonData(mon, MON_DATA_SPEED);
+    gBattleMons[battler].speed = GetMonData(mon, MON_DATA_SPEED);
     gBattleMons[battler].spAttack = GetMonData(mon, MON_DATA_SPATK);
     gBattleMons[battler].spDefense = GetMonData(mon, MON_DATA_SPDEF);
 }
@@ -9866,10 +9891,7 @@ void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDy
 {
     u32 hp = GetMonData(mon, MON_DATA_HP);
     u32 oldMaxHp = GetMonData(mon, MON_DATA_MAX_HP);
-    if (gBattleMons[battler].volatiles.speedSwapped && GetConfig(B_MEGA_EVO_SPEED_SWAP) >= GEN_CHAMPIONS)
-        CalculateMonStatsCont(mon, FALSE);
-    else
-        CalculateMonStats(mon);
+    CalculateMonStats(mon);
 
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && gChosenActionByBattler[battler] != B_ACTION_SWITCH)
     {
@@ -9888,10 +9910,7 @@ void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDy
             }
         }
     }
-    if (gBattleMons[battler].volatiles.speedSwapped && GetConfig(B_MEGA_EVO_SPEED_SWAP) >= GEN_CHAMPIONS)
-        CopyMonLevelAndBaseStatsToBattleMon(battler, mon, FALSE);
-    else
-        CopyMonLevelAndBaseStatsToBattleMon(battler, mon, TRUE);
+    CopyMonLevelAndBaseStatsToBattleMon(battler, mon);
     CopyMonAbilityAndTypesToBattleMon(battler, mon);
 }
 
@@ -10362,16 +10381,16 @@ bool32 DoesDestinyBondFail(enum BattlerId battler)
 }
 
 // This check has always to be the last in a condtion statement because of the recording of AI data.
-bool32 IsMoveEffectBlockedByTarget(enum Ability ability)
+bool32 IsMoveEffectBlockedByTarget(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect)
 {
     if (ability == ABILITY_SHIELD_DUST)
     {
-        RecordAbilityBattle(gBattlerTarget, ability);
+        RecordAbilityBattle(battler, ability);
         return TRUE;
     }
-    else if (GetBattlerHoldEffect(gBattlerTarget) == HOLD_EFFECT_COVERT_CLOAK)
+    else if (holdEffect == HOLD_EFFECT_COVERT_CLOAK)
     {
-        RecordItemEffectBattle(gBattlerTarget, HOLD_EFFECT_COVERT_CLOAK);
+        RecordItemEffectBattle(battler, HOLD_EFFECT_COVERT_CLOAK);
         return TRUE;
     }
 
@@ -10605,7 +10624,7 @@ bool32 ItemHealMonVolatile(enum BattlerId battler, enum Item itemId)
 {
     bool32 statusChanged = FALSE;
     const u8 *effect = GetItemEffect(itemId);
-    if (effect[3] & ITEM3_STATUS_ALL)
+    if (effect[3] == ITEM3_STATUS_ALL)
     {
         statusChanged = (gBattleMons[battler].volatiles.infatuation || gBattleMons[battler].volatiles.confusionTimer > 0);
         gBattleMons[battler].volatiles.infatuation = 0;
@@ -11219,6 +11238,7 @@ void RemoveAbilityFlags(enum BattlerId battler)
 {
     gBattleMons[battler].volatiles.unburdenActive = FALSE;
     gBattleMons[battler].volatiles.traceActivated = FALSE;
+    gBattleMons[battler].volatiles.usedProteanLibero = FALSE;
 
     switch (GetBattlerAbility(battler))
     {

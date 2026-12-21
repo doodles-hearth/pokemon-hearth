@@ -262,7 +262,7 @@ EventScript_NoRoomForHiddenItem::
 	end
 
 EventScript_RestorePrevTextColor::
-	copyvar VAR_TEXT_COLOR, VAR_PREV_TEXT_COLOR
+	//copyvar VAR_TEXT_COLOR, VAR_PREV_TEXT_COLOR
 	return
 
 Std_PutItemAway::
