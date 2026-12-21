@@ -413,6 +413,10 @@ void DoWhiteOut(void)
         gSprites[GetFieldMugshotSpriteId()].data[0] = FALSE;
         RemoveFieldMugshot();
     }
+    if (IS_FRLG)
+        RunScriptImmediately(EventScript_ResetEliteFourEnd);
+    else
+        RunScriptImmediately(EventScript_WhiteOut);
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();
