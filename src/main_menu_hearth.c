@@ -449,8 +449,8 @@ static void Hmm_CreateAllMenuButtons()
 
 static void Hmm_CreatePlayerMugshot(s16 x, s16 y)
 {
-    const u32* playerSprite = gSaveBlock2Ptr->playerGender == FEMALE ? sPlayerAoGfx : sPlayerAkaGfx;
-    const u16* playerPal = gSaveBlock2Ptr->playerGender == FEMALE ? sPlayerAoPal : sPlayerAkaPal;
+    const u32* playerSprite = gSaveBlock2Ptr->playerGender == TRAINER_GENDER_FEMALE ? sPlayerAoGfx : sPlayerAkaGfx;
+    const u16* playerPal = gSaveBlock2Ptr->playerGender == TRAINER_GENDER_FEMALE ? sPlayerAoPal : sPlayerAkaPal;
     x+=32;
     y+=32;
     Even_CreateSpriteParametrized(playerSprite, HMM_TILETAG_PLAYER, playerPal, HMM_PALTAG_PLAYER, SPRITE_SIZE(64x64), SPRITE_SHAPE(64x64), x, y, 0, SpriteCallbackDummy, TRUE);

@@ -2021,10 +2021,10 @@ static void DebugAction_Player_Name(u8 taskId)
 
 static void DebugAction_Player_Gender(u8 taskId)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
-        gSaveBlock2Ptr->playerGender = FEMALE;
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
+        gSaveBlock2Ptr->playerGender = TRAINER_GENDER_FEMALE;
     else
-        gSaveBlock2Ptr->playerGender = MALE;
+        gSaveBlock2Ptr->playerGender = TRAINER_GENDER_MALE;
     Debug_DestroyMenu_Full(taskId);
     ScriptContext_Enable();
 }
@@ -3272,9 +3272,9 @@ static void DebugSelectionStep_UpdateGender(u8 taskId, u8 digits, u32 min, u32 m
     enum Species species = DebugSelection_GetData(taskId, 0);
     u32 gender = GetGenderFromSpeciesAndPersonality(species, gTasks[taskId].tInput);
     if (gender == MON_FEMALE)
-        StringCopy(gStringVar1, COMPOUND_STRING("FEMALE"));
+        StringCopy(gStringVar1, COMPOUND_STRING("TRAINER_GENDER_FEMALE"));
     else if (gender == MON_MALE)
-        StringCopy(gStringVar1, COMPOUND_STRING("MALE"));
+        StringCopy(gStringVar1, COMPOUND_STRING("TRAINER_GENDER_MALE"));
     else
         StringCopy(gStringVar1, COMPOUND_STRING("GENDERLESS"));
     ConvertIntToDecimalStringN(gStringVar3, gTasks[taskId].tInput, STR_CONV_MODE_LEADING_ZEROS, digits);

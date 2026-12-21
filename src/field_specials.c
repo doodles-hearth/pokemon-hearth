@@ -963,7 +963,7 @@ u8 GetPlayerTrainerIdOnesDigit(void)
 
 void GetPlayerBigGuyGirlString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, sText_BigGuy);
     else
         StringCopy(gStringVar1, sText_BigGirl);
@@ -971,7 +971,7 @@ void GetPlayerBigGuyGirlString(void)
 
 void GetPlayerBoyGirlString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, gText_Boy);
     else
         StringCopy(gStringVar1, gText_Girl);
@@ -979,7 +979,7 @@ void GetPlayerBoyGirlString(void)
 
 void GetPlayerGuyGalString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, gText_Guy);
     else
         StringCopy(gStringVar1, gText_Gal);
@@ -987,7 +987,7 @@ void GetPlayerGuyGalString(void)
 
 void GetPlayerBoyLassString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, gText_Boy);
     else
         StringCopy(gStringVar1, gText_Lass);
@@ -995,7 +995,7 @@ void GetPlayerBoyLassString(void)
 
 void GetPlayerSirMissString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, gText_Sir);
     else
         StringCopy(gStringVar1, gText_Miss);
@@ -1003,7 +1003,7 @@ void GetPlayerSirMissString(void)
 
 void GetRivalSonDaughterString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, sText_Daughter);
     else
         StringCopy(gStringVar1, sText_Son);
@@ -1011,7 +1011,7 @@ void GetRivalSonDaughterString(void)
 
 void GetPlayerBroSisString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, gText_Bro);
     else
         StringCopy(gStringVar1, gText_Sis);
@@ -1019,7 +1019,7 @@ void GetPlayerBroSisString(void)
 
 void GetPlayerBrotherSisterString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, gText_Brother);
     else
         StringCopy(gStringVar1, gText_Sister);
@@ -1027,7 +1027,7 @@ void GetPlayerBrotherSisterString(void)
 
 void GetPlayerMrMrsString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, gText_Mr);
     else
         StringCopy(gStringVar1, gText_Mrs);
@@ -1035,7 +1035,7 @@ void GetPlayerMrMrsString(void)
 
 void GetPlayerMisterLadyString(void)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         StringCopy(gStringVar1, gText_Mr);
     else
         StringCopy(gStringVar1, gText_Lady);
@@ -3002,7 +3002,7 @@ void SetBattleTowerLinkPlayerGfx(void)
     u8 i;
     for (i = 0; i < 2; i++)
     {
-        if (gLinkPlayers[i].gender == MALE)
+        if (gLinkPlayers[i].gender == TRAINER_GENDER_MALE)
             VarSet(VAR_OBJ_GFX_ID_F - i, PLAYER_AVATAR_GFX_MALE_NORMAL);
         else
             VarSet(VAR_OBJ_GFX_ID_F - i, PLAYER_AVATAR_GFX_FEMALE_NORMAL);

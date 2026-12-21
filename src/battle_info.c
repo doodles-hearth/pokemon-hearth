@@ -1895,7 +1895,7 @@ static void Detail_PrintMonName(struct PrintText text, struct Pokemon *mon, s32 
 
 static void Detail_DisplayMonGender(struct PrintText text, struct Pokemon *mon, s32 genderX)
 {
-    enum Gender gender = GetMonGender(mon);
+    enum TrainerGender gender = GetMonGender(mon);
 
     if (gender == MON_MALE || gender == MON_FEMALE)
     {
