@@ -231,6 +231,13 @@
                                                    // In Champions, Unseen Fist/Piercing Drill nerfs damage dealt against protected targets to 25%. It also no longer bypasses the contact effects of protect moves.
 #define B_RUN_AWAY                      GEN_LATEST // In Champions, Run Away allows the user to ignore trapping effects like Shadow Tag.
 #define B_EMERGENCY_EXIT                GEN_LATEST // In Champions, multiple instances of Emergency Exit can activate in a single move instance rather than one.
+#define B_FLASH_FIRE_PERSISTS           GEN_LATEST // In Champions, Fire Boost from Flash Fire is retained even if Flash Fire is not present anymore.
+#define B_STALWART_SUBSTITUTE           GEN_LATEST // In Champions, Stalwart ignores Substitute.
+#define B_TOXIC_BOOST                   GEN_LATEST // In Champions, Toxic Boost boosts the base power of physical moves by 2x. In earlier gens, this boost is 1.5x.
+#define B_COMMANDER                     GEN_LATEST // In Champions, Commander received significant nerfs while in effect:
+                                                   // - Moves targeting Tatsugiri will redirect to Dondozo
+                                                   // - Spread damage moves deal single-target damage against Dondozo
+                                                   // - Order Up no longer provides a boost if Tatsugiri faints
 
 // Various volatile timers
 #define B_CONFUSION_TURNS    5
@@ -255,6 +262,7 @@
 #define B_CONFUSE_BERRIES_HEAL      GEN_LATEST // In Gen8+, Figy and similar Berries heal 1/3 of max HP and activate at 25% HP. In Gen7, they restore half HP and activate at 25% HP. In Gen6 and earlier, they restore 1/8 of max HP and activate at half HP.
 #define B_X_ITEMS_BUFF              GEN_LATEST // In Gen7+, X items raise a stat by 2 stages instead of 1.
 #define B_X_ITEMS_CROSSUSE          TRUE       // In Gen3, you can only use X items on the current battler, but in Gen7 you can use an X item on any friendly battler in double battles (we are not sure in which gen the change occured)
+#define B_SELECT_NO_EFFECT_ITEMS    GEN_LATEST // In Gen5+, some items with no effects can be selected in battle, using your turn/action without using the item (acting like a pseudo skip turn button)
 #define B_MENTAL_HERB               GEN_LATEST // In Gen5+, Mental Herb cures Taunt, Encore, Torment, Heal Block, and Disable in addition to Infatuation from before.
 #define B_TRAINERS_KNOCK_OFF_ITEMS  TRUE       // If TRUE, Trainers can steal/swap your items (non-berries are restored after battle). In vanilla games, Trainers cannot steal items outside of facilities.
 #define B_RETURN_STOLEN_NPC_ITEMS   GEN_LATEST // In Gen5+, Thief and Covet no longer permanently steal items from NPCs.
