@@ -1,14 +1,14 @@
 Text_PictureBookShelf:
-	.string "There's a set of POKéMON picture books.$"
+	.string "There's a set of [Pokémon] picture books.$"
 
 Text_BookShelf:
 	.string "It's filled with all sorts of books.$"
 
 Text_PokemonCenterBookShelf:
-	.string "POKéMON magazines!\n"
-	.string "POKéMON PAL…\p"
-	.string "POKéMON HANDBOOK…\n"
-	.string "ADORABLE POKéMON…$"
+	.string "[Pokémon] magazines!\n"
+	.string "[Pokémon Pal]…\p"
+	.string "[Pokémon Handbook]…\n"
+	.string "[Adorable Pokémon]…$"
 
 Text_Vase:
 	.string "This vase looks expensive…\n"
