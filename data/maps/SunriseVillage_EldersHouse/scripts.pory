@@ -480,7 +480,7 @@ script SunriseVillage_EldersHouse_Event_Common_Pokeball_Starter {
 
 		setspeaker(SP_NAME_NATSUKI)
 		checkplayergender
-		if (var(VAR_RESULT) == FEMALE) {
+		if (var(VAR_RESULT) == TRAINER_GENDER_FEMALE) {
 			bufferstring(STR_VAR_1, "her")
 			bufferstring(STR_VAR_2, "She")
 		} else {

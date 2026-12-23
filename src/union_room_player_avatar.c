@@ -24,8 +24,8 @@ static u32 IsUnionRoomPlayerInvisible(u32, u32);
 static void SetUnionRoomObjectFacingDirection(s32, s32, u8);
 
 // Graphics ids should correspond with the classes in gUnionRoomFacilityClasses
-static const u16 sUnionRoomObjGfxIds[GENDER_COUNT][NUM_UNION_ROOM_CLASSES] = {
-    [MALE] = {
+static const u16 sUnionRoomObjGfxIds[TRAINER_GENDER_COUNT][NUM_UNION_ROOM_CLASSES] = {
+    [TRAINER_GENDER_MALE] = {
         OBJ_EVENT_GFX_SUNRISE_MAN_1,
         OBJ_EVENT_GFX_BLACK_BELT,
         OBJ_EVENT_GFX_CAMPER,
@@ -35,7 +35,7 @@ static const u16 sUnionRoomObjGfxIds[GENDER_COUNT][NUM_UNION_ROOM_CLASSES] = {
         OBJ_EVENT_GFX_SUNRISE_MAN_2,
         OBJ_EVENT_GFX_SUNRISE_MAN_2
     },
-    [FEMALE] = {
+    [TRAINER_GENDER_FEMALE] = {
         OBJ_EVENT_GFX_SUNRISE_WOMAN_1,
         OBJ_EVENT_GFX_HEX_MANIAC,
         OBJ_EVENT_GFX_PICNICKER,
@@ -324,7 +324,7 @@ static void AnimateUnionRoomPlayer(u32 leaderId, struct UnionRoomObject *object)
         {
             break;
         }
-        // fallthrough
+        [[fallthrough]];
     case 2:
         if (!IsUnionRoomPlayerInvisible(leaderId, 0) && object->schedAnim == UNION_ROOM_SPAWN_OUT)
         {
@@ -343,7 +343,7 @@ static void AnimateUnionRoomPlayer(u32 leaderId, struct UnionRoomObject *object)
             break;
         object->state = 3;
         object->animState = 0;
-        // fallthrough
+        [[fallthrough]];
     case 3:
         if (AnimateUnionRoomPlayerDespawn(&object->animState, leaderId, object) == 1)
             object->state = 0;

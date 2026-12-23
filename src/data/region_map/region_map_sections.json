@@ -57,7 +57,7 @@
     },
     {
       "id": "MAPSEC_ANCIENT_TOMB",
-      "name": "ANCIENT TOMB",
+      "name": "[Ancient Tomb]",
       "x": 13,
       "y": 2,
       "width": 1,
@@ -65,11 +65,11 @@
     },
     {
       "id": "MAPSEC_INSIDE_OF_TRUCK",
-      "name": "INSIDE OF TRUCK"
+      "name": "[Inside of Truck]"
     },
     {
       "id": "MAPSEC_SKY_PILLAR",
-      "name": "SKY PILLAR",
+      "name": "[Sky Pillar]",
       "x": 19,
       "y": 10,
       "width": 1,
@@ -77,7 +77,7 @@
     },
     {
       "id": "MAPSEC_PALLET_TOWN",
-      "name": "PALLET TOWN",
+      "name": "[Pallet Town]",
       "x": 4,
       "y": 11,
       "width": 1,
@@ -85,7 +85,7 @@
     },
     {
       "id": "MAPSEC_VIRIDIAN_CITY",
-      "name": "VIRIDIAN CITY",
+      "name": "[Viridian City]",
       "x": 4,
       "y": 8,
       "width": 1,
@@ -93,7 +93,7 @@
     },
     {
       "id": "MAPSEC_PEWTER_CITY",
-      "name": "PEWTER CITY",
+      "name": "[Pewter City]",
       "x": 4,
       "y": 4,
       "width": 1,
@@ -101,7 +101,7 @@
     },
     {
       "id": "MAPSEC_CERULEAN_CITY",
-      "name": "CERULEAN CITY",
+      "name": "[Cerulean City]",
       "x": 14,
       "y": 3,
       "width": 1,
@@ -109,7 +109,7 @@
     },
     {
       "id": "MAPSEC_LAVENDER_TOWN",
-      "name": "LAVENDER TOWN",
+      "name": "[Lavender Town]",
       "x": 18,
       "y": 6,
       "width": 1,
@@ -117,7 +117,7 @@
     },
     {
       "id": "MAPSEC_VERMILION_CITY",
-      "name": "VERMILION CITY",
+      "name": "[Vermilion City]",
       "x": 14,
       "y": 9,
       "width": 1,
@@ -125,7 +125,7 @@
     },
     {
       "id": "MAPSEC_CELADON_CITY",
-      "name": "CELADON CITY",
+      "name": "[Celadon City]",
       "x": 11,
       "y": 6,
       "width": 1,
@@ -133,7 +133,7 @@
     },
     {
       "id": "MAPSEC_FUCHSIA_CITY",
-      "name": "FUCHSIA CITY",
+      "name": "[Fuchsia City]",
       "x": 12,
       "y": 12,
       "width": 1,
@@ -141,7 +141,7 @@
     },
     {
       "id": "MAPSEC_CINNABAR_ISLAND",
-      "name": "CINNABAR ISLAND",
+      "name": "[Cinnabar Island]",
       "x": 4,
       "y": 14,
       "width": 1,
@@ -149,7 +149,7 @@
     },
     {
       "id": "MAPSEC_INDIGO_PLATEAU",
-      "name": "INDIGO PLATEAU",
+      "name": "[Indigo Plateau]",
       "x": 2,
       "y": 3,
       "width": 1,
@@ -157,7 +157,7 @@
     },
     {
       "id": "MAPSEC_SAFFRON_CITY",
-      "name": "SAFFRON CITY",
+      "name": "[Saffron City]",
       "x": 14,
       "y": 6,
       "width": 1,
@@ -181,7 +181,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_1",
-      "name": "ROUTE 1",
+      "name": "[Route 1]",
       "x": 4,
       "y": 9,
       "width": 1,
@@ -189,7 +189,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_2",
-      "name": "ROUTE 2",
+      "name": "[Route 2]",
       "x": 4,
       "y": 5,
       "width": 1,
@@ -197,7 +197,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_3",
-      "name": "ROUTE 3",
+      "name": "[Route 3]",
       "x": 5,
       "y": 4,
       "width": 4,
@@ -205,7 +205,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_4",
-      "name": "ROUTE 4",
+      "name": "[Route 4]",
       "x": 8,
       "y": 3,
       "width": 6,
@@ -213,7 +213,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_5",
-      "name": "ROUTE 5",
+      "name": "[Route 5]",
       "x": 14,
       "y": 4,
       "width": 1,
@@ -221,7 +221,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_6",
-      "name": "ROUTE 6",
+      "name": "[Route 6]",
       "x": 14,
       "y": 7,
       "width": 1,
@@ -229,7 +229,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_7",
-      "name": "ROUTE 7",
+      "name": "[Route 7]",
       "x": 12,
       "y": 6,
       "width": 2,
@@ -237,7 +237,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_8",
-      "name": "ROUTE 8",
+      "name": "[Route 8]",
       "x": 15,
       "y": 6,
       "width": 3,
@@ -245,7 +245,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_9",
-      "name": "ROUTE 9",
+      "name": "[Route 9]",
       "x": 15,
       "y": 3,
       "width": 3,
@@ -253,7 +253,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_10",
-      "name": "ROUTE 10",
+      "name": "[Route 10]",
       "x": 18,
       "y": 3,
       "width": 1,
@@ -261,7 +261,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_11",
-      "name": "ROUTE 11",
+      "name": "[Route 11]",
       "x": 15,
       "y": 9,
       "width": 3,
@@ -269,7 +269,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_12",
-      "name": "ROUTE 12",
+      "name": "[Route 12]",
       "x": 18,
       "y": 7,
       "width": 1,
@@ -277,7 +277,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_13",
-      "name": "ROUTE 13",
+      "name": "[Route 13]",
       "x": 16,
       "y": 11,
       "width": 2,
@@ -285,7 +285,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_14",
-      "name": "ROUTE 14",
+      "name": "[Route 14]",
       "x": 15,
       "y": 11,
       "width": 1,
@@ -293,7 +293,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_15",
-      "name": "ROUTE 15",
+      "name": "[Route 15]",
       "x": 13,
       "y": 12,
       "width": 2,
@@ -301,7 +301,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_16",
-      "name": "ROUTE 16",
+      "name": "[Route 16]",
       "x": 7,
       "y": 6,
       "width": 4,
@@ -309,7 +309,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_17",
-      "name": "ROUTE 17",
+      "name": "[Route 17]",
       "x": 7,
       "y": 7,
       "width": 1,
@@ -317,7 +317,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_18",
-      "name": "ROUTE 18",
+      "name": "[Route 18]",
       "x": 7,
       "y": 12,
       "width": 5,
@@ -325,7 +325,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_19",
-      "name": "ROUTE 19",
+      "name": "[Route 19]",
       "x": 12,
       "y": 13,
       "width": 1,
@@ -333,7 +333,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_20",
-      "name": "ROUTE 20",
+      "name": "[Route 20]",
       "x": 5,
       "y": 14,
       "width": 7,
@@ -341,7 +341,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_21",
-      "name": "ROUTE 21",
+      "name": "[Route 21]",
       "x": 4,
       "y": 12,
       "width": 1,
@@ -349,7 +349,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_22",
-      "name": "ROUTE 22",
+      "name": "[Route 22]",
       "x": 2,
       "y": 8,
       "width": 2,
@@ -357,7 +357,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_23",
-      "name": "ROUTE 23",
+      "name": "[Route 23]",
       "x": 2,
       "y": 4,
       "width": 1,
@@ -365,7 +365,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_24",
-      "name": "ROUTE 24",
+      "name": "[Route 24]",
       "x": 14,
       "y": 1,
       "width": 1,
@@ -373,7 +373,7 @@
     },
     {
       "id": "MAPSEC_ROUTE_25",
-      "name": "ROUTE 25",
+      "name": "[Route 25]",
       "x": 15,
       "y": 1,
       "width": 2,
@@ -381,7 +381,7 @@
     },
     {
       "id": "MAPSEC_VIRIDIAN_FOREST",
-      "name": "VIRIDIAN FOREST",
+      "name": "[Viridian Forest]",
       "x": 4,
       "y": 6,
       "width": 1,
@@ -389,7 +389,7 @@
     },
     {
       "id": "MAPSEC_MT_MOON",
-      "name": "MT. MOON",
+      "name": "[Mt. Moon]",
       "x": 9,
       "y": 3,
       "width": 1,
@@ -397,7 +397,7 @@
     },
     {
       "id": "MAPSEC_S_S_ANNE",
-      "name": "S.S. ANNE",
+      "name": "[S.S. Anne]",
       "x": 14,
       "y": 9,
       "width": 1,
@@ -405,7 +405,7 @@
     },
     {
       "id": "MAPSEC_UNDERGROUND_PATH",
-      "name": "UNDERGROUND PATH",
+      "name": "[Underground Path]",
       "x": 14,
       "y": 7,
       "width": 1,
@@ -421,7 +421,7 @@
     },
     {
       "id": "MAPSEC_DIGLETTS_CAVE",
-      "name": "DIGLETT'S CAVE",
+      "name": "[Diglett's Cave]",
       "x": 15,
       "y": 9,
       "width": 1,
@@ -429,7 +429,7 @@
     },
     {
       "id": "MAPSEC_KANTO_VICTORY_ROAD",
-      "name": "VICTORY ROAD",
+      "name": "[Victory Road]",
       "x": 2,
       "y": 4,
       "width": 1,
@@ -437,7 +437,7 @@
     },
     {
       "id": "MAPSEC_ROCKET_HIDEOUT",
-      "name": "ROCKET HIDEOUT",
+      "name": "[Rocket Hideout]",
       "x": 11,
       "y": 6,
       "width": 1,
@@ -445,7 +445,7 @@
     },
     {
       "id": "MAPSEC_SILPH_CO",
-      "name": "SILPH CO.",
+      "name": "[Silph Co.]",
       "x": 14,
       "y": 6,
       "width": 1,
@@ -453,7 +453,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_MANSION",
-      "name": "POKéMON MANSION",
+      "name": "[Pokémon Mansion]",
       "x": 4,
       "y": 14,
       "width": 1,
@@ -461,7 +461,7 @@
     },
     {
       "id": "MAPSEC_KANTO_SAFARI_ZONE",
-      "name": "SAFARI ZONE",
+      "name": "[Safari Zone]",
       "x": 12,
       "y": 12,
       "width": 1,
@@ -469,7 +469,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_LEAGUE",
-      "name": "POKéMON LEAGUE",
+      "name": "[Pokémon League]",
       "x": 2,
       "y": 3,
       "width": 1,
@@ -477,7 +477,7 @@
     },
     {
       "id": "MAPSEC_ROCK_TUNNEL",
-      "name": "ROCK TUNNEL",
+      "name": "[Rock Tunnel]",
       "x": 18,
       "y": 5,
       "width": 1,
@@ -485,7 +485,7 @@
     },
     {
       "id": "MAPSEC_SEAFOAM_ISLANDS",
-      "name": "SEAFOAM ISLANDS",
+      "name": "[Seafoam Islands]",
       "x": 8,
       "y": 14,
       "width": 1,
@@ -493,7 +493,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_TOWER",
-      "name": "POKéMON TOWER",
+      "name": "[Pokémon Tower]",
       "x": 18,
       "y": 6,
       "width": 1,
@@ -501,7 +501,7 @@
     },
     {
       "id": "MAPSEC_CERULEAN_CAVE",
-      "name": "CERULEAN CAVE",
+      "name": "[Cerulean Cave]",
       "x": 13,
       "y": 3,
       "width": 1,
@@ -509,7 +509,7 @@
     },
     {
       "id": "MAPSEC_POWER_PLANT",
-      "name": "POWER PLANT",
+      "name": "[Power Plant]",
       "x": 18,
       "y": 4,
       "width": 1,
@@ -517,7 +517,7 @@
     },
     {
       "id": "MAPSEC_ONE_ISLAND",
-      "name": "ONE ISLAND",
+      "name": "[One Island]",
       "x": 1,
       "y": 8,
       "width": 1,
@@ -525,7 +525,7 @@
     },
     {
       "id": "MAPSEC_TWO_ISLAND",
-      "name": "TWO ISLAND",
+      "name": "[Two Island]",
       "x": 9,
       "y": 9,
       "width": 1,
@@ -533,7 +533,7 @@
     },
     {
       "id": "MAPSEC_THREE_ISLAND",
-      "name": "THREE ISLAND",
+      "name": "[Three Island]",
       "x": 18,
       "y": 12,
       "width": 1,
@@ -541,7 +541,7 @@
     },
     {
       "id": "MAPSEC_FOUR_ISLAND",
-      "name": "FOUR ISLAND",
+      "name": "[Four Island]",
       "x": 3,
       "y": 4,
       "width": 1,
@@ -549,7 +549,7 @@
     },
     {
       "id": "MAPSEC_FIVE_ISLAND",
-      "name": "FIVE ISLAND",
+      "name": "[Five Island]",
       "x": 16,
       "y": 11,
       "width": 1,
@@ -557,7 +557,7 @@
     },
     {
       "id": "MAPSEC_SEVEN_ISLAND",
-      "name": "SEVEN ISLAND",
+      "name": "[Seven Island]",
       "x": 5,
       "y": 8,
       "width": 1,
@@ -565,7 +565,7 @@
     },
     {
       "id": "MAPSEC_SIX_ISLAND",
-      "name": "SIX ISLAND",
+      "name": "[Six Island]",
       "x": 17,
       "y": 5,
       "width": 1,
@@ -573,7 +573,7 @@
     },
     {
       "id": "MAPSEC_KINDLE_ROAD",
-      "name": "KINDLE ROAD",
+      "name": "[Kindle Road]",
       "x": 2,
       "y": 3,
       "width": 1,
@@ -581,7 +581,7 @@
     },
     {
       "id": "MAPSEC_TREASURE_BEACH",
-      "name": "TREASURE BEACH",
+      "name": "[Treasure Beach]",
       "x": 1,
       "y": 9,
       "width": 1,
@@ -589,7 +589,7 @@
     },
     {
       "id": "MAPSEC_CAPE_BRINK",
-      "name": "CAPE BRINK",
+      "name": "[Cape Brink]",
       "x": 9,
       "y": 7,
       "width": 1,
@@ -597,7 +597,7 @@
     },
     {
       "id": "MAPSEC_BOND_BRIDGE",
-      "name": "BOND BRIDGE",
+      "name": "[Bond Bridge]",
       "x": 13,
       "y": 12,
       "width": 4,
@@ -605,7 +605,7 @@
     },
     {
       "id": "MAPSEC_THREE_ISLE_PORT",
-      "name": "THREE ISLE PORT",
+      "name": "[Three Isle Port]",
       "x": 18,
       "y": 13,
       "width": 2,
@@ -613,7 +613,7 @@
     },
     {
       "id": "MAPSEC_RESORT_GORGEOUS",
-      "name": "RESORT GORGEOUS",
+      "name": "[Resort Gorgeous]",
       "x": 16,
       "y": 9,
       "width": 3,
@@ -621,7 +621,7 @@
     },
     {
       "id": "MAPSEC_WATER_LABYRINTH",
-      "name": "WATER LABYRINTH",
+      "name": "[Water Labyrinth]",
       "x": 14,
       "y": 10,
       "width": 3,
@@ -629,7 +629,7 @@
     },
     {
       "id": "MAPSEC_FIVE_ISLE_MEADOW",
-      "name": "FIVE ISLE MEADOW",
+      "name": "[Five Isle Meadow]",
       "x": 17,
       "y": 10,
       "width": 1,
@@ -637,7 +637,7 @@
     },
     {
       "id": "MAPSEC_MEMORIAL_PILLAR",
-      "name": "MEMORIAL PILLAR",
+      "name": "[Memorial Pillar]",
       "x": 18,
       "y": 12,
       "width": 1,
@@ -645,7 +645,7 @@
     },
     {
       "id": "MAPSEC_OUTCAST_ISLAND",
-      "name": "OUTCAST ISLAND",
+      "name": "[Outcast Island]",
       "x": 15,
       "y": 0,
       "width": 1,
@@ -653,7 +653,7 @@
     },
     {
       "id": "MAPSEC_GREEN_PATH",
-      "name": "GREEN PATH",
+      "name": "[Green Path]",
       "x": 15,
       "y": 3,
       "width": 3,
@@ -661,7 +661,7 @@
     },
     {
       "id": "MAPSEC_WATER_PATH",
-      "name": "WATER PATH",
+      "name": "[Water Path]",
       "x": 18,
       "y": 3,
       "width": 1,
@@ -669,7 +669,7 @@
     },
     {
       "id": "MAPSEC_RUIN_VALLEY",
-      "name": "RUIN VALLEY",
+      "name": "[Ruin Valley]",
       "x": 16,
       "y": 7,
       "width": 2,
@@ -677,7 +677,7 @@
     },
     {
       "id": "MAPSEC_TRAINER_TOWER",
-      "name": "TRAINER TOWER",
+      "name": "[Trainer Tower]",
       "x": 5,
       "y": 6,
       "width": 1,
@@ -685,7 +685,7 @@
     },
     {
       "id": "MAPSEC_CANYON_ENTRANCE",
-      "name": "CANYON ENTRANCE",
+      "name": "[Canyon Entrance]",
       "x": 5,
       "y": 9,
       "width": 1,
@@ -693,7 +693,7 @@
     },
     {
       "id": "MAPSEC_SEVAULT_CANYON",
-      "name": "SEVAULT CANYON",
+      "name": "[Sevault Canyon]",
       "x": 6,
       "y": 9,
       "width": 1,
@@ -701,7 +701,7 @@
     },
     {
       "id": "MAPSEC_TANOBY_RUINS",
-      "name": "TANOBY RUINS",
+      "name": "[Tanoby Ruins]",
       "x": 3,
       "y": 12,
       "width": 7,
@@ -709,7 +709,7 @@
     },
     {
       "id": "MAPSEC_SEVII_ISLE_22",
-      "name": "SEVII ISLE 22",
+      "name": "[Sevii Isle 22]",
       "x": 9,
       "y": 12,
       "width": 1,
@@ -717,7 +717,7 @@
     },
     {
       "id": "MAPSEC_SEVII_ISLE_23",
-      "name": "SEVII ISLE 23",
+      "name": "[Sevii Isle 23]",
       "x": 3,
       "y": 14,
       "width": 6,
@@ -725,7 +725,7 @@
     },
     {
       "id": "MAPSEC_SEVII_ISLE_24",
-      "name": "SEVII ISLE 24",
+      "name": "[Sevii Isle 24]",
       "x": 2,
       "y": 12,
       "width": 1,

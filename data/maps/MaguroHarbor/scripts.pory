@@ -421,7 +421,7 @@ script MaguroHarbor_EventScript_FishermanOldRod {
 	giveitem(ITEM_OLD_ROD)
 	setflag(FLAG_RECEIVED_OLD_ROD)
 
-	if (checkplayergender == MALE) {
+	if (checkplayergender == TRAINER_GENDER_MALE) {
 		msgbox(format(
 			"{CREATE_MUGSHOT MUGSHOT_FISHERMAN 0}{SPEAKER NAME_FISHERMAN}It be a wee bit used, but I reckon it will serve ye mighty fine!\p"
 			"Farewell, lad! May ye become a great fisherm'n!"

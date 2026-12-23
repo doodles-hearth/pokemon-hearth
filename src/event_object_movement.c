@@ -1480,12 +1480,7 @@ u8 GetFirstInactiveObjectEventId(void)
 u8 GetObjectEventIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroupId)
 {
     if (localId < OBJ_EVENT_ID_DYNAMIC_BASE)
-    {
-        if (PlayerHasFollowerNPC() && localId == OBJ_EVENT_ID_NPC_FOLLOWER)
-            return GetFollowerNPCObjectId();
-        else
-            return GetObjectEventIdByLocalIdAndMapInternal(localId, mapNum, mapGroupId);
-    }
+        return GetObjectEventIdByLocalIdAndMapInternal(localId, mapNum, mapGroupId);
 
     return GetObjectEventIdByLocalId(localId);
 }
@@ -3443,16 +3438,16 @@ u8 LoadObjectEventPaletteCopy(u16 originalTag, u16 copyTag)
     return LoadSpritePalette(&palette);
 }
 
-u8 LoadPlayerObjectEventPalette(enum Gender gender)
+u8 LoadPlayerObjectEventPalette(enum TrainerGender gender)
 {
     u16 paletteTag;
     switch (gender)
     {
     default:
-    case MALE:
+    case TRAINER_GENDER_MALE:
         paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN;
         break;
-    case FEMALE:
+    case TRAINER_GENDER_FEMALE:
         paletteTag = OBJ_EVENT_PAL_TAG_MAY;
         break;
     }

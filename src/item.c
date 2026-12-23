@@ -185,7 +185,7 @@ u8 *CopyItemName(enum Item itemId, u8 *dst)
     }
 }
 
-const u8 sText_s[] =_("s");
+const u8 sText_s[] =_("[s]");
 
 u8 *CopyItemNameHandlePlural(enum Item itemId, u8 *dst, u32 quantity)
 {
