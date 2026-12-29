@@ -4640,8 +4640,6 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
             if (cv->battlerAtk == battlerDef || IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_NOT_TARGETED))
                 continue;
 
-            gLastHitBy[cv->battlerDef] = cv->battlerAtk; // Used by switch AI only
-
             if (!gBattleStruct->unableToUseMove && !IsBattlerUnaffectedByMove(battlerDef))
             {
                 if (gChosenMove == MOVE_UNAVAILABLE)
@@ -4934,7 +4932,7 @@ static enum MoveEndResult MoveEndFirstMoveBlock(struct BattleCalcValues *cv)
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battlerDef = gEffectBattler = GetTargetBySlot(cv->battlerAtk, gBattleStruct->eventState.moveEndBattler);
-        
+
         u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
         if (numAdditionalEffects > gBattleStruct->additionalEffectsCounter)
@@ -5350,7 +5348,7 @@ static enum MoveEndResult MoveEndPledgeComboEffectBlock(struct BattleCalcValues 
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battlerDef = gEffectBattler = GetTargetBySlot(cv->battlerAtk, gBattleStruct->eventState.moveEndBattler);
-        
+
         u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
         if (numAdditionalEffects > gBattleStruct->additionalEffectsCounter)
@@ -5532,7 +5530,7 @@ static enum MoveEndResult MoveEndMoveSwitchUser(struct BattleCalcValues *cv)
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battlerDef = gEffectBattler = GetTargetBySlot(cv->battlerAtk, gBattleStruct->eventState.moveEndBattler);
-        
+
         u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
         if (numAdditionalEffects > gBattleStruct->additionalEffectsCounter)
@@ -5776,7 +5774,7 @@ static enum MoveEndResult MoveEndThirdMoveBlock(struct BattleCalcValues *cv)
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battlerDef = gEffectBattler = GetTargetBySlot(cv->battlerAtk, gBattleStruct->eventState.moveEndBattler);
-        
+
         u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
         if (numAdditionalEffects > gBattleStruct->additionalEffectsCounter)
